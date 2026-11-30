@@ -1,0 +1,59 @@
+name: Checks
+on: [push, pull_request]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: recallquest
+          POSTGRES_PASSWORD: ci-local
+          POSTGRES_DB: recallquest_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U recallquest -d recallquest_test" --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      PYTHONPATH: backend:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements-dev.txt -r research/requirements.txt
+      - run: python -m pytest -q backend/tests
+      - run: python -m pytest -q backend/tests
+        env:
+          RECALLQUEST_TEST_DATABASE_URL: postgresql+psycopg://recallquest:ci-local@127.0.0.1:5432/recallquest_test
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build && npm test
+        working-directory: frontend
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements.txt
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - env:
+          PYTHONPATH: backend:.
+          DEMO_ENABLED: 'true'
+        run: |
+          python -m alembic -c backend/alembic.ini upgrade head
+          python -m recallquest.seed
+          python -m uvicorn recallquest.main:app --port 8000 &
+          npm --prefix frontend run dev -- --host 127.0.0.1 --strictPort &
+          for try in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:5173/api/health; then break; fi
+            sleep 1
+          done
+          npm --prefix frontend run test:e2e

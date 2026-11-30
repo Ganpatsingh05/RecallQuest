@@ -1,0 +1,2271 @@
+[
+  {
+    "id": "values",
+    "name": "Values & types",
+    "summary": "Represent information with Python’s basic value types.",
+    "prerequisites": [],
+    "items": [
+      {
+        "id": "values-1",
+        "concept": "Integer",
+        "definition": "A whole number, positive, negative or zero.",
+        "variants": [
+          {
+            "prompt": "What is the type name for 42?",
+            "answer": "int",
+            "distractors": [
+              "float",
+              "str",
+              "bool"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A whole number, positive, negative or zero.",
+            "answer": "Integer",
+            "distractors": [
+              "Float",
+              "String",
+              "Boolean"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "values-2",
+        "concept": "Float",
+        "definition": "A number represented with floating-point precision.",
+        "variants": [
+          {
+            "prompt": "What is the type name for 3.5?",
+            "answer": "float",
+            "distractors": [
+              "int",
+              "str",
+              "bool"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A number represented with floating-point precision.",
+            "answer": "Float",
+            "distractors": [
+              "String",
+              "Boolean",
+              "None"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "values-3",
+        "concept": "String",
+        "definition": "An immutable sequence of Unicode characters.",
+        "variants": [
+          {
+            "prompt": "What is the type name for 'hello'?",
+            "answer": "str",
+            "distractors": [
+              "list",
+              "int",
+              "tuple"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: An immutable sequence of Unicode characters.",
+            "answer": "String",
+            "distractors": [
+              "Boolean",
+              "None",
+              "Assignment"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "values-4",
+        "concept": "Boolean",
+        "definition": "A value that is either True or False.",
+        "variants": [
+          {
+            "prompt": "What is the type name for False?",
+            "answer": "bool",
+            "distractors": [
+              "int",
+              "str",
+              "float"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A value that is either True or False.",
+            "answer": "Boolean",
+            "distractors": [
+              "None",
+              "Assignment",
+              "Type conversion"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "values-5",
+        "concept": "None",
+        "definition": "The singleton value representing the absence of a value.",
+        "variants": [
+          {
+            "prompt": "What literal can represent an absent result?",
+            "answer": "None",
+            "distractors": [
+              "False",
+              "0",
+              "''"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The singleton value representing the absence of a value.",
+            "answer": "None",
+            "distractors": [
+              "Assignment",
+              "Type conversion",
+              "Remainder"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "values-6",
+        "concept": "Assignment",
+        "definition": "Binding a name to a value with an equals sign.",
+        "variants": [
+          {
+            "prompt": "Which operator binds x to 3?",
+            "answer": "=",
+            "distractors": [
+              "==",
+              ":",
+              "!="
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Binding a name to a value with an equals sign.",
+            "answer": "Assignment",
+            "distractors": [
+              "Integer",
+              "Float",
+              "String"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "values-7",
+        "concept": "Type conversion",
+        "definition": "Constructing a value in another type when the input is compatible.",
+        "variants": [
+          {
+            "prompt": "What function converts '7' to an integer?",
+            "answer": "int",
+            "distractors": [
+              "float",
+              "len",
+              "type"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Constructing a value in another type when the input is compatible.",
+            "answer": "Type conversion",
+            "distractors": [
+              "Float",
+              "String",
+              "Boolean"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "values-8",
+        "concept": "Remainder",
+        "definition": "The result left by modulo division.",
+        "variants": [
+          {
+            "prompt": "What operator returns the remainder of 7 divided by 3?",
+            "answer": "%",
+            "distractors": [
+              "//",
+              "/",
+              "**"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The result left by modulo division.",
+            "answer": "Remainder",
+            "distractors": [
+              "String",
+              "Boolean",
+              "None"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "values-9",
+        "concept": "Floor division",
+        "definition": "Division rounded down to an integer-valued quotient.",
+        "variants": [
+          {
+            "prompt": "What operator produces 2 from 7 and 3 by floor division?",
+            "answer": "//",
+            "distractors": [
+              "/",
+              "%",
+              "*"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Division rounded down to an integer-valued quotient.",
+            "answer": "Floor division",
+            "distractors": [
+              "Boolean",
+              "None",
+              "Assignment"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "values-10",
+        "concept": "Type inspection",
+        "definition": "Checking the class of a value at runtime.",
+        "variants": [
+          {
+            "prompt": "What built-in function returns the type of 42?",
+            "answer": "type",
+            "distractors": [
+              "str",
+              "len",
+              "repr"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Checking the class of a value at runtime.",
+            "answer": "Type inspection",
+            "distractors": [
+              "None",
+              "Assignment",
+              "Type conversion"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      }
+    ]
+  },
+  {
+    "id": "conditions",
+    "name": "Conditions",
+    "summary": "Branch based on comparisons and truth values.",
+    "prerequisites": [
+      "values"
+    ],
+    "items": [
+      {
+        "id": "conditions-1",
+        "concept": "Equality",
+        "definition": "A comparison that checks whether two values compare equal.",
+        "variants": [
+          {
+            "prompt": "Which operator checks equality?",
+            "answer": "==",
+            "distractors": [
+              "=",
+              "!=",
+              "<="
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A comparison that checks whether two values compare equal.",
+            "answer": "Equality",
+            "distractors": [
+              "Inequality",
+              "Conjunction",
+              "Disjunction"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "conditions-2",
+        "concept": "Inequality",
+        "definition": "A comparison that checks whether values differ.",
+        "variants": [
+          {
+            "prompt": "Which operator checks for unequal values?",
+            "answer": "!=",
+            "distractors": [
+              "==",
+              "<=",
+              ">="
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A comparison that checks whether values differ.",
+            "answer": "Inequality",
+            "distractors": [
+              "Conjunction",
+              "Disjunction",
+              "Negation"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "conditions-3",
+        "concept": "Conjunction",
+        "definition": "A logical operation requiring both conditions to be truthy.",
+        "variants": [
+          {
+            "prompt": "Which keyword joins two conditions that must both hold?",
+            "answer": "and",
+            "distractors": [
+              "or",
+              "not",
+              "if"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A logical operation requiring both conditions to be truthy.",
+            "answer": "Conjunction",
+            "distractors": [
+              "Disjunction",
+              "Negation",
+              "Conditional block"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "conditions-4",
+        "concept": "Disjunction",
+        "definition": "A logical operation requiring at least one truthy condition.",
+        "variants": [
+          {
+            "prompt": "Which keyword joins alternatives when either may hold?",
+            "answer": "or",
+            "distractors": [
+              "and",
+              "not",
+              "elif"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A logical operation requiring at least one truthy condition.",
+            "answer": "Disjunction",
+            "distractors": [
+              "Negation",
+              "Conditional block",
+              "Fallback branch"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "conditions-5",
+        "concept": "Negation",
+        "definition": "Turning a truthy test into False and a falsy test into True.",
+        "variants": [
+          {
+            "prompt": "Which keyword reverses a truth value?",
+            "answer": "not",
+            "distractors": [
+              "or",
+              "and",
+              "else"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Turning a truthy test into False and a falsy test into True.",
+            "answer": "Negation",
+            "distractors": [
+              "Conditional block",
+              "Fallback branch",
+              "Additional branch"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "conditions-6",
+        "concept": "Conditional block",
+        "definition": "A block executed only if its condition is truthy.",
+        "variants": [
+          {
+            "prompt": "Which keyword starts a conditional statement?",
+            "answer": "if",
+            "distractors": [
+              "else",
+              "for",
+              "def"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A block executed only if its condition is truthy.",
+            "answer": "Conditional block",
+            "distractors": [
+              "Equality",
+              "Inequality",
+              "Conjunction"
+            ]
+          }
+        ],
+        "sequence": [
+          "Evaluate the first condition",
+          "Choose the first true branch or the fallback",
+          "Run that branch",
+          "Continue after the conditional"
+        ],
+        "importance": 0.65
+      },
+      {
+        "id": "conditions-7",
+        "concept": "Fallback branch",
+        "definition": "The block run when preceding tests are all falsy.",
+        "variants": [
+          {
+            "prompt": "Which keyword begins the fallback branch?",
+            "answer": "else",
+            "distractors": [
+              "if",
+              "elif",
+              "while"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The block run when preceding tests are all falsy.",
+            "answer": "Fallback branch",
+            "distractors": [
+              "Inequality",
+              "Conjunction",
+              "Disjunction"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "conditions-8",
+        "concept": "Additional branch",
+        "definition": "A conditional branch tested after preceding tests fail.",
+        "variants": [
+          {
+            "prompt": "Which keyword introduces an additional conditional branch?",
+            "answer": "elif",
+            "distractors": [
+              "if",
+              "else",
+              "and"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A conditional branch tested after preceding tests fail.",
+            "answer": "Additional branch",
+            "distractors": [
+              "Conjunction",
+              "Disjunction",
+              "Negation"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "conditions-9",
+        "concept": "Membership",
+        "definition": "Testing whether a container contains a value.",
+        "variants": [
+          {
+            "prompt": "Which keyword tests whether 2 appears in [1, 2]?",
+            "answer": "in",
+            "distractors": [
+              "is",
+              "not",
+              "or"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Testing whether a container contains a value.",
+            "answer": "Membership",
+            "distractors": [
+              "Disjunction",
+              "Negation",
+              "Conditional block"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "conditions-10",
+        "concept": "Identity",
+        "definition": "Testing whether two references point to the same object.",
+        "variants": [
+          {
+            "prompt": "Which operator tests object identity?",
+            "answer": "is",
+            "distractors": [
+              "==",
+              "in",
+              "="
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Testing whether two references point to the same object.",
+            "answer": "Identity",
+            "distractors": [
+              "Negation",
+              "Conditional block",
+              "Fallback branch"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      }
+    ]
+  },
+  {
+    "id": "loops",
+    "name": "Loops",
+    "summary": "Repeat operations over sequences and conditions.",
+    "prerequisites": [
+      "conditions"
+    ],
+    "items": [
+      {
+        "id": "loops-1",
+        "concept": "For loop",
+        "definition": "Iterates over the items of an iterable.",
+        "variants": [
+          {
+            "prompt": "Which keyword starts a loop over an iterable?",
+            "answer": "for",
+            "distractors": [
+              "while",
+              "if",
+              "yield"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Iterates over the items of an iterable.",
+            "answer": "For loop",
+            "distractors": [
+              "While loop",
+              "Range",
+              "Exclusive stop"
+            ]
+          }
+        ],
+        "sequence": [
+          "Get an iterator",
+          "Read the next value",
+          "Bind the loop variable",
+          "Run the body"
+        ],
+        "importance": 1
+      },
+      {
+        "id": "loops-2",
+        "concept": "While loop",
+        "definition": "Repeats while a condition remains truthy.",
+        "variants": [
+          {
+            "prompt": "Which keyword starts a condition-controlled loop?",
+            "answer": "while",
+            "distractors": [
+              "for",
+              "def",
+              "else"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Repeats while a condition remains truthy.",
+            "answer": "While loop",
+            "distractors": [
+              "Range",
+              "Exclusive stop",
+              "Loop exit"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "loops-3",
+        "concept": "Range",
+        "definition": "An immutable arithmetic progression often used for loop indices.",
+        "variants": [
+          {
+            "prompt": "Which built-in produces a progression of integer indices?",
+            "answer": "range",
+            "distractors": [
+              "enumerate",
+              "zip",
+              "list"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: An immutable arithmetic progression often used for loop indices.",
+            "answer": "Range",
+            "distractors": [
+              "Exclusive stop",
+              "Loop exit",
+              "Skip iteration"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "loops-4",
+        "concept": "Exclusive stop",
+        "definition": "The endpoint omitted by a standard range.",
+        "variants": [
+          {
+            "prompt": "What is the last value produced by range(1, 4)?",
+            "answer": "3",
+            "distractors": [
+              "4",
+              "1",
+              "2"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The endpoint omitted by a standard range.",
+            "answer": "Exclusive stop",
+            "distractors": [
+              "Loop exit",
+              "Skip iteration",
+              "Counter"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "loops-5",
+        "concept": "Loop exit",
+        "definition": "Leaving the innermost loop immediately.",
+        "variants": [
+          {
+            "prompt": "Which statement exits the innermost loop?",
+            "answer": "break",
+            "distractors": [
+              "continue",
+              "pass",
+              "yield"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Leaving the innermost loop immediately.",
+            "answer": "Loop exit",
+            "distractors": [
+              "Skip iteration",
+              "Counter",
+              "Accumulator"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "loops-6",
+        "concept": "Skip iteration",
+        "definition": "Advancing to the next iteration of the innermost loop.",
+        "variants": [
+          {
+            "prompt": "Which statement skips the rest of this iteration?",
+            "answer": "continue",
+            "distractors": [
+              "break",
+              "pass",
+              "return"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Advancing to the next iteration of the innermost loop.",
+            "answer": "Skip iteration",
+            "distractors": [
+              "For loop",
+              "While loop",
+              "Range"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "loops-7",
+        "concept": "Counter",
+        "definition": "A variable tracking how many occurrences have been seen.",
+        "variants": [
+          {
+            "prompt": "What is the updated count after count = 2; count += 1?",
+            "answer": "3",
+            "distractors": [
+              "2",
+              "1",
+              "4"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A variable tracking how many occurrences have been seen.",
+            "answer": "Counter",
+            "distractors": [
+              "While loop",
+              "Range",
+              "Exclusive stop"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "loops-8",
+        "concept": "Accumulator",
+        "definition": "A variable storing a running aggregate such as a sum.",
+        "variants": [
+          {
+            "prompt": "What initial number works as the identity for a running sum?",
+            "answer": "0",
+            "distractors": [
+              "1",
+              "-1",
+              "10"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A variable storing a running aggregate such as a sum.",
+            "answer": "Accumulator",
+            "distractors": [
+              "Range",
+              "Exclusive stop",
+              "Loop exit"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "loops-9",
+        "concept": "Enumerate",
+        "definition": "Pairs a running index with each value in an iterable.",
+        "variants": [
+          {
+            "prompt": "Which built-in yields index-value pairs?",
+            "answer": "enumerate",
+            "distractors": [
+              "range",
+              "zip",
+              "sorted"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Pairs a running index with each value in an iterable.",
+            "answer": "Enumerate",
+            "distractors": [
+              "Exclusive stop",
+              "Loop exit",
+              "Skip iteration"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "loops-10",
+        "concept": "Zip",
+        "definition": "Iterates over corresponding elements of several iterables together.",
+        "variants": [
+          {
+            "prompt": "Which built-in pairs corresponding elements of two lists?",
+            "answer": "zip",
+            "distractors": [
+              "enumerate",
+              "range",
+              "map"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Iterates over corresponding elements of several iterables together.",
+            "answer": "Zip",
+            "distractors": [
+              "Loop exit",
+              "Skip iteration",
+              "Counter"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      }
+    ]
+  },
+  {
+    "id": "functions",
+    "name": "Functions",
+    "summary": "Give reusable behavior a name and a clear interface.",
+    "prerequisites": [
+      "values"
+    ],
+    "items": [
+      {
+        "id": "functions-1",
+        "concept": "Function definition",
+        "definition": "A named block of callable code.",
+        "variants": [
+          {
+            "prompt": "Which keyword defines a named function?",
+            "answer": "def",
+            "distractors": [
+              "class",
+              "return",
+              "yield"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A named block of callable code.",
+            "answer": "Function definition",
+            "distractors": [
+              "Parameter",
+              "Argument",
+              "Return"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "functions-2",
+        "concept": "Parameter",
+        "definition": "A name in a function definition that receives an input.",
+        "variants": [
+          {
+            "prompt": "In def greet(name):, what role does name have?",
+            "answer": "parameter",
+            "distractors": [
+              "argument",
+              "module",
+              "decorator"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A name in a function definition that receives an input.",
+            "answer": "Parameter",
+            "distractors": [
+              "Argument",
+              "Return",
+              "Default argument value"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "functions-3",
+        "concept": "Argument",
+        "definition": "A value provided at a particular call site.",
+        "variants": [
+          {
+            "prompt": "In greet('Ada'), what role does 'Ada' have?",
+            "answer": "argument",
+            "distractors": [
+              "parameter",
+              "module",
+              "iterator"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A value provided at a particular call site.",
+            "answer": "Argument",
+            "distractors": [
+              "Return",
+              "Default argument value",
+              "Keyword argument"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "functions-4",
+        "concept": "Return",
+        "definition": "Exits a function and passes a value back to its caller.",
+        "variants": [
+          {
+            "prompt": "Which statement sends a result to the caller?",
+            "answer": "return",
+            "distractors": [
+              "print",
+              "continue",
+              "break"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Exits a function and passes a value back to its caller.",
+            "answer": "Return",
+            "distractors": [
+              "Default argument value",
+              "Keyword argument",
+              "Local scope"
+            ]
+          }
+        ],
+        "sequence": [
+          "Evaluate the return expression",
+          "Exit the current function",
+          "Resume the caller",
+          "Use the returned value"
+        ],
+        "importance": 1
+      },
+      {
+        "id": "functions-5",
+        "concept": "Default argument value",
+        "definition": "A value used if the caller omits the corresponding argument.",
+        "variants": [
+          {
+            "prompt": "What value is used by f() if f is defined as def f(x=3)?",
+            "answer": "3",
+            "distractors": [
+              "None",
+              "0",
+              "1"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A value used if the caller omits the corresponding argument.",
+            "answer": "Default argument value",
+            "distractors": [
+              "Keyword argument",
+              "Local scope",
+              "Lambda"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "functions-6",
+        "concept": "Keyword argument",
+        "definition": "An argument supplied by explicitly naming its parameter.",
+        "variants": [
+          {
+            "prompt": "In greet(name='Ada'), which form of argument is supplied?",
+            "answer": "keyword",
+            "distractors": [
+              "positional",
+              "variadic",
+              "default"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: An argument supplied by explicitly naming its parameter.",
+            "answer": "Keyword argument",
+            "distractors": [
+              "Function definition",
+              "Parameter",
+              "Argument"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "functions-7",
+        "concept": "Local scope",
+        "definition": "The scope for names assigned inside a function, unless declared otherwise.",
+        "variants": [
+          {
+            "prompt": "What is the usual scope of a name assigned inside a function?",
+            "answer": "local",
+            "distractors": [
+              "global",
+              "built-in",
+              "external"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The scope for names assigned inside a function, unless declared otherwise.",
+            "answer": "Local scope",
+            "distractors": [
+              "Parameter",
+              "Argument",
+              "Return"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "functions-8",
+        "concept": "Lambda",
+        "definition": "A function defined using a single expression.",
+        "variants": [
+          {
+            "prompt": "Which keyword creates an anonymous expression function?",
+            "answer": "lambda",
+            "distractors": [
+              "def",
+              "return",
+              "import"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A function defined using a single expression.",
+            "answer": "Lambda",
+            "distractors": [
+              "Argument",
+              "Return",
+              "Default argument value"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "functions-9",
+        "concept": "Docstring",
+        "definition": "A string literal in the first statement position that documents an object.",
+        "variants": [
+          {
+            "prompt": "What is a function’s leading documentation string called?",
+            "answer": "docstring",
+            "distractors": [
+              "annotation",
+              "decorator",
+              "argument"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A string literal in the first statement position that documents an object.",
+            "answer": "Docstring",
+            "distractors": [
+              "Return",
+              "Default argument value",
+              "Keyword argument"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "functions-10",
+        "concept": "Implicit return",
+        "definition": "Returning None when execution reaches the end of a function.",
+        "variants": [
+          {
+            "prompt": "What does a function return if it falls through to the end?",
+            "answer": "None",
+            "distractors": [
+              "0",
+              "False",
+              "''"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Returning None when execution reaches the end of a function.",
+            "answer": "Implicit return",
+            "distractors": [
+              "Default argument value",
+              "Keyword argument",
+              "Local scope"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      }
+    ]
+  },
+  {
+    "id": "lists",
+    "name": "Lists",
+    "summary": "Work with mutable ordered collections.",
+    "prerequisites": [
+      "values"
+    ],
+    "items": [
+      {
+        "id": "lists-1",
+        "concept": "List literal",
+        "definition": "An ordered, mutable collection written with square brackets.",
+        "variants": [
+          {
+            "prompt": "Which pair of delimiters creates a list literal?",
+            "answer": "[]",
+            "distractors": [
+              "{}",
+              "()",
+              "<>"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: An ordered, mutable collection written with square brackets.",
+            "answer": "List literal",
+            "distractors": [
+              "Indexing",
+              "Negative index",
+              "Slicing"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "lists-2",
+        "concept": "Indexing",
+        "definition": "Accessing an element by its position.",
+        "variants": [
+          {
+            "prompt": "What index accesses the first list element?",
+            "answer": "0",
+            "distractors": [
+              "1",
+              "-1",
+              "2"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Accessing an element by its position.",
+            "answer": "Indexing",
+            "distractors": [
+              "Negative index",
+              "Slicing",
+              "Append"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "lists-3",
+        "concept": "Negative index",
+        "definition": "An index measured backward from the end of a sequence.",
+        "variants": [
+          {
+            "prompt": "What index accesses the last element of a nonempty list?",
+            "answer": "-1",
+            "distractors": [
+              "0",
+              "1",
+              "-2"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: An index measured backward from the end of a sequence.",
+            "answer": "Negative index",
+            "distractors": [
+              "Slicing",
+              "Append",
+              "Extend"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "lists-4",
+        "concept": "Slicing",
+        "definition": "Taking a subsequence with a start and exclusive stop.",
+        "variants": [
+          {
+            "prompt": "What separator appears between start and stop in a slice?",
+            "answer": ":",
+            "distractors": [
+              ",",
+              ";",
+              "."
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Taking a subsequence with a start and exclusive stop.",
+            "answer": "Slicing",
+            "distractors": [
+              "Append",
+              "Extend",
+              "Pop"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "lists-5",
+        "concept": "Append",
+        "definition": "Adds a single element at the end of a list.",
+        "variants": [
+          {
+            "prompt": "Which list method adds one element at the end?",
+            "answer": "append",
+            "distractors": [
+              "extend",
+              "pop",
+              "index"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Adds a single element at the end of a list.",
+            "answer": "Append",
+            "distractors": [
+              "Extend",
+              "Pop",
+              "Remove"
+            ]
+          }
+        ],
+        "sequence": [
+          "Evaluate the new element",
+          "Locate the list end",
+          "Add the item at the end",
+          "Keep the original list object"
+        ],
+        "importance": 0.65
+      },
+      {
+        "id": "lists-6",
+        "concept": "Extend",
+        "definition": "Adds the elements of an iterable to the end of a list.",
+        "variants": [
+          {
+            "prompt": "Which list method appends every element of another iterable?",
+            "answer": "extend",
+            "distractors": [
+              "append",
+              "insert",
+              "remove"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Adds the elements of an iterable to the end of a list.",
+            "answer": "Extend",
+            "distractors": [
+              "List literal",
+              "Indexing",
+              "Negative index"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "lists-7",
+        "concept": "Pop",
+        "definition": "Removes and returns the element at a list index.",
+        "variants": [
+          {
+            "prompt": "Which list method removes and returns the final element by default?",
+            "answer": "pop",
+            "distractors": [
+              "append",
+              "remove",
+              "clear"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Removes and returns the element at a list index.",
+            "answer": "Pop",
+            "distractors": [
+              "Indexing",
+              "Negative index",
+              "Slicing"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "lists-8",
+        "concept": "Remove",
+        "definition": "Deletes the first element equal to a given value.",
+        "variants": [
+          {
+            "prompt": "Which list method deletes by value instead of index?",
+            "answer": "remove",
+            "distractors": [
+              "pop",
+              "clear",
+              "sort"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Deletes the first element equal to a given value.",
+            "answer": "Remove",
+            "distractors": [
+              "Negative index",
+              "Slicing",
+              "Append"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "lists-9",
+        "concept": "List length",
+        "definition": "The number of elements in a list.",
+        "variants": [
+          {
+            "prompt": "What is len([2, 4, 6])?",
+            "answer": "3",
+            "distractors": [
+              "6",
+              "2",
+              "4"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The number of elements in a list.",
+            "answer": "List length",
+            "distractors": [
+              "Slicing",
+              "Append",
+              "Extend"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "lists-10",
+        "concept": "Comprehension",
+        "definition": "A compact expression for building a list from an iterable.",
+        "variants": [
+          {
+            "prompt": "Which keyword follows the expression in [x * 2 ___ x in nums]?",
+            "answer": "for",
+            "distractors": [
+              "while",
+              "else",
+              "return"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A compact expression for building a list from an iterable.",
+            "answer": "Comprehension",
+            "distractors": [
+              "Append",
+              "Extend",
+              "Pop"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      }
+    ]
+  },
+  {
+    "id": "mappings",
+    "name": "Dictionaries & sets",
+    "summary": "Choose key-based lookup or unique membership.",
+    "prerequisites": [
+      "values"
+    ],
+    "items": [
+      {
+        "id": "mappings-1",
+        "concept": "Dictionary",
+        "definition": "A mutable mapping from hashable keys to values.",
+        "variants": [
+          {
+            "prompt": "Which built-in type name represents a mapping?",
+            "answer": "dict",
+            "distractors": [
+              "list",
+              "set",
+              "tuple"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A mutable mapping from hashable keys to values.",
+            "answer": "Dictionary",
+            "distractors": [
+              "Set",
+              "Key",
+              "Value"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "mappings-2",
+        "concept": "Set",
+        "definition": "An unordered collection of unique hashable elements.",
+        "variants": [
+          {
+            "prompt": "Which built-in type name represents unique elements?",
+            "answer": "set",
+            "distractors": [
+              "dict",
+              "list",
+              "str"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: An unordered collection of unique hashable elements.",
+            "answer": "Set",
+            "distractors": [
+              "Key",
+              "Value",
+              "Safe lookup"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "mappings-3",
+        "concept": "Key",
+        "definition": "A hashable identifier used to look up a mapping value.",
+        "variants": [
+          {
+            "prompt": "What is 'a' in {'a': 1}?",
+            "answer": "key",
+            "distractors": [
+              "value",
+              "method",
+              "index"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A hashable identifier used to look up a mapping value.",
+            "answer": "Key",
+            "distractors": [
+              "Value",
+              "Safe lookup",
+              "Items view"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "mappings-4",
+        "concept": "Value",
+        "definition": "The data associated with a particular mapping key.",
+        "variants": [
+          {
+            "prompt": "What is 1 in {'a': 1}?",
+            "answer": "value",
+            "distractors": [
+              "key",
+              "method",
+              "attribute"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The data associated with a particular mapping key.",
+            "answer": "Value",
+            "distractors": [
+              "Safe lookup",
+              "Items view",
+              "Set union"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "mappings-5",
+        "concept": "Safe lookup",
+        "definition": "Retrieves a dictionary value with a default for an absent key.",
+        "variants": [
+          {
+            "prompt": "Which dictionary method can return a supplied default?",
+            "answer": "get",
+            "distractors": [
+              "keys",
+              "items",
+              "update"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Retrieves a dictionary value with a default for an absent key.",
+            "answer": "Safe lookup",
+            "distractors": [
+              "Items view",
+              "Set union",
+              "Set intersection"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "mappings-6",
+        "concept": "Items view",
+        "definition": "A dynamic view of dictionary key-value pairs.",
+        "variants": [
+          {
+            "prompt": "Which method returns a dictionary view of pairs?",
+            "answer": "items",
+            "distractors": [
+              "keys",
+              "values",
+              "get"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A dynamic view of dictionary key-value pairs.",
+            "answer": "Items view",
+            "distractors": [
+              "Dictionary",
+              "Set",
+              "Key"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "mappings-7",
+        "concept": "Set union",
+        "definition": "All elements belonging to at least one of the sets.",
+        "variants": [
+          {
+            "prompt": "Which set operator computes a union?",
+            "answer": "|",
+            "distractors": [
+              "&",
+              "-",
+              "^"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: All elements belonging to at least one of the sets.",
+            "answer": "Set union",
+            "distractors": [
+              "Set",
+              "Key",
+              "Value"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "mappings-8",
+        "concept": "Set intersection",
+        "definition": "Elements shared by both sets.",
+        "variants": [
+          {
+            "prompt": "Which set operator computes an intersection?",
+            "answer": "&",
+            "distractors": [
+              "|",
+              "-",
+              "^"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Elements shared by both sets.",
+            "answer": "Set intersection",
+            "distractors": [
+              "Key",
+              "Value",
+              "Safe lookup"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "mappings-9",
+        "concept": "Set difference",
+        "definition": "Elements in the left set absent from the right set.",
+        "variants": [
+          {
+            "prompt": "Which set operator subtracts another set?",
+            "answer": "-",
+            "distractors": [
+              "|",
+              "&",
+              "^"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Elements in the left set absent from the right set.",
+            "answer": "Set difference",
+            "distractors": [
+              "Value",
+              "Safe lookup",
+              "Items view"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "mappings-10",
+        "concept": "Empty set",
+        "definition": "A set with zero members, constructed with set().",
+        "variants": [
+          {
+            "prompt": "Which expression constructs an empty set?",
+            "answer": "set()",
+            "distractors": [
+              "{}",
+              "[]",
+              "()"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A set with zero members, constructed with set().",
+            "answer": "Empty set",
+            "distractors": [
+              "Safe lookup",
+              "Items view",
+              "Set union"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      }
+    ]
+  },
+  {
+    "id": "recursion",
+    "name": "Recursion",
+    "summary": "Break a problem into smaller calls with a stopping condition.",
+    "prerequisites": [
+      "functions",
+      "conditions"
+    ],
+    "items": [
+      {
+        "id": "recursion-1",
+        "concept": "Base case",
+        "definition": "A case that returns a result without making another recursive call.",
+        "variants": [
+          {
+            "prompt": "What is the stopping case in a recursive definition called?",
+            "answer": "base case",
+            "distractors": [
+              "recursive case",
+              "loop invariant",
+              "sentinel"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A case that returns a result without making another recursive call.",
+            "answer": "Base case",
+            "distractors": [
+              "Recursive case",
+              "Call stack",
+              "Stack frame"
+            ]
+          }
+        ],
+        "sequence": [
+          "Check the stopping condition",
+          "Call with a smaller input if necessary",
+          "Return directly at the stopping case",
+          "Resolve pending calls"
+        ],
+        "importance": 1
+      },
+      {
+        "id": "recursion-2",
+        "concept": "Recursive case",
+        "definition": "A case that solves a problem by calling the function on a smaller instance.",
+        "variants": [
+          {
+            "prompt": "Which case makes the self-call?",
+            "answer": "recursive case",
+            "distractors": [
+              "base case",
+              "initialization",
+              "iteration"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A case that solves a problem by calling the function on a smaller instance.",
+            "answer": "Recursive case",
+            "distractors": [
+              "Call stack",
+              "Stack frame",
+              "Factorial base"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "recursion-3",
+        "concept": "Call stack",
+        "definition": "The structure tracking active calls and where they will resume.",
+        "variants": [
+          {
+            "prompt": "What structure remembers unfinished function calls?",
+            "answer": "call stack",
+            "distractors": [
+              "queue",
+              "set",
+              "dictionary"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The structure tracking active calls and where they will resume.",
+            "answer": "Call stack",
+            "distractors": [
+              "Stack frame",
+              "Factorial base",
+              "Recursion limit"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "recursion-4",
+        "concept": "Stack frame",
+        "definition": "A record of a single active function call’s execution state.",
+        "variants": [
+          {
+            "prompt": "What is one active call’s stack record called?",
+            "answer": "stack frame",
+            "distractors": [
+              "base case",
+              "loop body",
+              "module"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A record of a single active function call’s execution state.",
+            "answer": "Stack frame",
+            "distractors": [
+              "Factorial base",
+              "Recursion limit",
+              "Progress measure"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "recursion-5",
+        "concept": "Factorial base",
+        "definition": "The empty product convention for zero factorial.",
+        "variants": [
+          {
+            "prompt": "What is 0 factorial?",
+            "answer": "1",
+            "distractors": [
+              "0",
+              "-1",
+              "2"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The empty product convention for zero factorial.",
+            "answer": "Factorial base",
+            "distractors": [
+              "Recursion limit",
+              "Progress measure",
+              "Unwinding"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "recursion-6",
+        "concept": "Recursion limit",
+        "definition": "The interpreter’s guard against excessively deep recursion.",
+        "variants": [
+          {
+            "prompt": "Which exception is raised when Python’s recursion depth is exceeded?",
+            "answer": "RecursionError",
+            "distractors": [
+              "ValueError",
+              "TypeError",
+              "IndexError"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: The interpreter’s guard against excessively deep recursion.",
+            "answer": "Recursion limit",
+            "distractors": [
+              "Base case",
+              "Recursive case",
+              "Call stack"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "recursion-7",
+        "concept": "Progress measure",
+        "definition": "A quantity that moves toward the base case with every recursive step.",
+        "variants": [
+          {
+            "prompt": "What argument moves toward zero from positive n by one step?",
+            "answer": "n - 1",
+            "distractors": [
+              "n + 1",
+              "n",
+              "n * 2"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A quantity that moves toward the base case with every recursive step.",
+            "answer": "Progress measure",
+            "distractors": [
+              "Recursive case",
+              "Call stack",
+              "Stack frame"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "recursion-8",
+        "concept": "Unwinding",
+        "definition": "Returning through pending calls after a base case is reached.",
+        "variants": [
+          {
+            "prompt": "What is returning through active recursive calls called?",
+            "answer": "unwinding",
+            "distractors": [
+              "dispatching",
+              "branching",
+              "initializing"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Returning through pending calls after a base case is reached.",
+            "answer": "Unwinding",
+            "distractors": [
+              "Call stack",
+              "Stack frame",
+              "Factorial base"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "recursion-9",
+        "concept": "Memoization",
+        "definition": "Saving results for repeated inputs so they can be reused.",
+        "variants": [
+          {
+            "prompt": "What is caching a function’s previous results called?",
+            "answer": "memoization",
+            "distractors": [
+              "iteration",
+              "indentation",
+              "concatenation"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Saving results for repeated inputs so they can be reused.",
+            "answer": "Memoization",
+            "distractors": [
+              "Stack frame",
+              "Factorial base",
+              "Recursion limit"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "recursion-10",
+        "concept": "Divide and conquer",
+        "definition": "Solving smaller subproblems and combining their results.",
+        "variants": [
+          {
+            "prompt": "What strategy splits a problem, solves parts and combines results?",
+            "answer": "divide and conquer",
+            "distractors": [
+              "linear scan",
+              "append only",
+              "short circuit"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Solving smaller subproblems and combining their results.",
+            "answer": "Divide and conquer",
+            "distractors": [
+              "Factorial base",
+              "Recursion limit",
+              "Progress measure"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      }
+    ]
+  },
+  {
+    "id": "stacks",
+    "name": "Stacks & queues",
+    "summary": "Compare last-in-first-out and first-in-first-out structures.",
+    "prerequisites": [
+      "lists"
+    ],
+    "items": [
+      {
+        "id": "stacks-1",
+        "concept": "Stack",
+        "definition": "A collection that removes the most recently added element first.",
+        "variants": [
+          {
+            "prompt": "What structure uses last-in-first-out order?",
+            "answer": "stack",
+            "distractors": [
+              "queue",
+              "set",
+              "mapping"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A collection that removes the most recently added element first.",
+            "answer": "Stack",
+            "distractors": [
+              "Queue",
+              "Push",
+              "Stack pop"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "stacks-2",
+        "concept": "Queue",
+        "definition": "A collection that removes the earliest remaining insertion first.",
+        "variants": [
+          {
+            "prompt": "What structure uses first-in-first-out order?",
+            "answer": "queue",
+            "distractors": [
+              "stack",
+              "set",
+              "heap"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A collection that removes the earliest remaining insertion first.",
+            "answer": "Queue",
+            "distractors": [
+              "Push",
+              "Stack pop",
+              "Peek"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "stacks-3",
+        "concept": "Push",
+        "definition": "Adds an element to the top of a stack.",
+        "variants": [
+          {
+            "prompt": "What is inserting into a stack traditionally called?",
+            "answer": "push",
+            "distractors": [
+              "pop",
+              "peek",
+              "dequeue"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Adds an element to the top of a stack.",
+            "answer": "Push",
+            "distractors": [
+              "Stack pop",
+              "Peek",
+              "Enqueue"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 1
+      },
+      {
+        "id": "stacks-4",
+        "concept": "Stack pop",
+        "definition": "Removes and returns the top element of a stack.",
+        "variants": [
+          {
+            "prompt": "What is removing the top stack element traditionally called?",
+            "answer": "pop",
+            "distractors": [
+              "push",
+              "peek",
+              "enqueue"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Removes and returns the top element of a stack.",
+            "answer": "Stack pop",
+            "distractors": [
+              "Peek",
+              "Enqueue",
+              "Dequeue"
+            ]
+          }
+        ],
+        "sequence": [
+          "Locate the stack top",
+          "Read the top item",
+          "Remove the top item",
+          "Return that item"
+        ],
+        "importance": 1
+      },
+      {
+        "id": "stacks-5",
+        "concept": "Peek",
+        "definition": "Reads the next element without removing it.",
+        "variants": [
+          {
+            "prompt": "What operation reads the stack top without mutation?",
+            "answer": "peek",
+            "distractors": [
+              "pop",
+              "push",
+              "dequeue"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Reads the next element without removing it.",
+            "answer": "Peek",
+            "distractors": [
+              "Enqueue",
+              "Dequeue",
+              "Deque"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "stacks-6",
+        "concept": "Enqueue",
+        "definition": "Adds an element to the tail of a queue.",
+        "variants": [
+          {
+            "prompt": "What operation adds an element to a queue?",
+            "answer": "enqueue",
+            "distractors": [
+              "dequeue",
+              "pop",
+              "peek"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Adds an element to the tail of a queue.",
+            "answer": "Enqueue",
+            "distractors": [
+              "Stack",
+              "Queue",
+              "Push"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "stacks-7",
+        "concept": "Dequeue",
+        "definition": "Removes an element from the head of a queue.",
+        "variants": [
+          {
+            "prompt": "What operation removes the next element from a queue?",
+            "answer": "dequeue",
+            "distractors": [
+              "enqueue",
+              "push",
+              "peek"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Removes an element from the head of a queue.",
+            "answer": "Dequeue",
+            "distractors": [
+              "Queue",
+              "Push",
+              "Stack pop"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "stacks-8",
+        "concept": "Deque",
+        "definition": "A double-ended queue supporting efficient operations at both ends.",
+        "variants": [
+          {
+            "prompt": "Which collections type supports efficient removal at either end?",
+            "answer": "deque",
+            "distractors": [
+              "list",
+              "dict",
+              "set"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: A double-ended queue supporting efficient operations at both ends.",
+            "answer": "Deque",
+            "distractors": [
+              "Push",
+              "Stack pop",
+              "Peek"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "stacks-9",
+        "concept": "LIFO order",
+        "definition": "Returns the newest item before older items.",
+        "variants": [
+          {
+            "prompt": "If A is pushed then B is pushed, which value is popped first?",
+            "answer": "B",
+            "distractors": [
+              "A",
+              "AB",
+              "None"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Returns the newest item before older items.",
+            "answer": "LIFO order",
+            "distractors": [
+              "Stack pop",
+              "Peek",
+              "Enqueue"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      },
+      {
+        "id": "stacks-10",
+        "concept": "FIFO order",
+        "definition": "Returns older items before newer items.",
+        "variants": [
+          {
+            "prompt": "If A is enqueued then B is enqueued, which value leaves first?",
+            "answer": "A",
+            "distractors": [
+              "B",
+              "AB",
+              "None"
+            ]
+          },
+          {
+            "prompt": "Name the concept described here: Returns older items before newer items.",
+            "answer": "FIFO order",
+            "distractors": [
+              "Peek",
+              "Enqueue",
+              "Dequeue"
+            ]
+          }
+        ],
+        "sequence": [],
+        "importance": 0.65
+      }
+    ]
+  }
+]

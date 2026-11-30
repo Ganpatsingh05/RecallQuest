@@ -1,0 +1,416 @@
+{
+  "source": "Duolingo 2016 public learning traces",
+  "sha256": "26cf9b33f2e9b2e8aa9a8f262a017b30699ca2f625c56a12ce699d4ea7076873",
+  "sample_percent": 1,
+  "bootstrap_seed": 42,
+  "data_quality": {
+    "raw_rows": 12854226,
+    "invalid_id_rows": 0,
+    "invalid_sampled_rows": 0,
+    "duplicates": 0,
+    "sample_rows": 117119,
+    "learners": 1086,
+    "lexemes": 6362,
+    "from_timestamp": 1362082581,
+    "through_timestamp": 1363104720,
+    "elapsed_days_quantiles_25_50_75": [
+      0.006446759259259259,
+      0.9751041666666667,
+      5.205185185185186
+    ],
+    "mean_event_recall": 0.8975276329493375,
+    "exercise_weighted_recall": 0.9046645552743484
+  },
+  "split": {
+    "train": 63362,
+    "validation": 12519,
+    "test": 17545,
+    "train_through": 1362796786,
+    "validation_through": 1362956841,
+    "excluded_held_out_pretest": 23693
+  },
+  "models": {
+    "Population curve": {
+      "rows": 17545,
+      "exercises": 32434,
+      "nll": 0.5767718232812902,
+      "mae": 0.1489469419402083,
+      "calibration": [
+        {
+          "predicted": 0.05450459544197051,
+          "observed": 0.9264705882352942,
+          "exercises": 68
+        },
+        {
+          "predicted": 0.169501544559198,
+          "observed": 0.8875502008032129,
+          "exercises": 249
+        },
+        {
+          "predicted": 0.27448818249670337,
+          "observed": 0.8792270531400966,
+          "exercises": 207
+        },
+        {
+          "predicted": 0.3414031599574019,
+          "observed": 0.8634686346863468,
+          "exercises": 271
+        },
+        {
+          "predicted": 0.4532694729854845,
+          "observed": 0.8975265017667845,
+          "exercises": 283
+        },
+        {
+          "predicted": 0.5396034160151987,
+          "observed": 0.8795811518324608,
+          "exercises": 382
+        },
+        {
+          "predicted": 0.6608610077948104,
+          "observed": 0.8978260869565218,
+          "exercises": 460
+        },
+        {
+          "predicted": 0.7539544425184754,
+          "observed": 0.9013761467889908,
+          "exercises": 872
+        },
+        {
+          "predicted": 0.8594820316740016,
+          "observed": 0.8943979394719896,
+          "exercises": 3106
+        },
+        {
+          "predicted": 0.9822620492806273,
+          "observed": 0.9088785046728972,
+          "exercises": 26536
+        }
+      ]
+    },
+    "Logistic regression": {
+      "rows": 17545,
+      "exercises": 32434,
+      "nll": 0.3088910482218131,
+      "mae": 0.16496805384751348,
+      "calibration": [
+        {
+          "predicted": 0.7832983123412331,
+          "observed": 0.7619047619047619,
+          "exercises": 21
+        },
+        {
+          "predicted": 0.8800462868983995,
+          "observed": 0.883295380611581,
+          "exercises": 12296
+        },
+        {
+          "predicted": 0.9180490882791346,
+          "observed": 0.9200178953124223,
+          "exercises": 20117
+        }
+      ]
+    },
+    "Half-life regression": {
+      "rows": 17545,
+      "exercises": 32434,
+      "nll": 0.5715435722517034,
+      "mae": 0.14662516371006684,
+      "calibration": [
+        {
+          "predicted": 0.06422652219670498,
+          "observed": 0.9153846153846154,
+          "exercises": 130
+        },
+        {
+          "predicted": 0.1527830015701094,
+          "observed": 0.8877551020408163,
+          "exercises": 196
+        },
+        {
+          "predicted": 0.2549162632356584,
+          "observed": 0.8308457711442786,
+          "exercises": 201
+        },
+        {
+          "predicted": 0.34757167371294195,
+          "observed": 0.8723404255319149,
+          "exercises": 188
+        },
+        {
+          "predicted": 0.45839090875079147,
+          "observed": 0.896551724137931,
+          "exercises": 319
+        },
+        {
+          "predicted": 0.5533761233105053,
+          "observed": 0.9140893470790378,
+          "exercises": 291
+        },
+        {
+          "predicted": 0.6518581925127083,
+          "observed": 0.8756302521008403,
+          "exercises": 595
+        },
+        {
+          "predicted": 0.7574447057330804,
+          "observed": 0.8657718120805369,
+          "exercises": 894
+        },
+        {
+          "predicted": 0.8575785524503448,
+          "observed": 0.8853550295857988,
+          "exercises": 2704
+        },
+        {
+          "predicted": 0.9822569085516311,
+          "observed": 0.9109823153514638,
+          "exercises": 26916
+        }
+      ]
+    },
+    "Personalized HLR": {
+      "rows": 17545,
+      "exercises": 32434,
+      "nll": 0.5699334866729846,
+      "mae": 0.1693432636689117,
+      "calibration": [
+        {
+          "predicted": 0.04653463430314182,
+          "observed": 0.9005847953216374,
+          "exercises": 342
+        },
+        {
+          "predicted": 0.14549053751395424,
+          "observed": 0.8333333333333334,
+          "exercises": 252
+        },
+        {
+          "predicted": 0.2513417671069653,
+          "observed": 0.9134199134199135,
+          "exercises": 231
+        },
+        {
+          "predicted": 0.345816057827542,
+          "observed": 0.8685121107266436,
+          "exercises": 289
+        },
+        {
+          "predicted": 0.45148821043984927,
+          "observed": 0.8873873873873874,
+          "exercises": 444
+        },
+        {
+          "predicted": 0.5517054732818971,
+          "observed": 0.8734939759036144,
+          "exercises": 498
+        },
+        {
+          "predicted": 0.6562242466412376,
+          "observed": 0.886,
+          "exercises": 1000
+        },
+        {
+          "predicted": 0.7564274574602041,
+          "observed": 0.8951434878587197,
+          "exercises": 1812
+        },
+        {
+          "predicted": 0.8512223980458734,
+          "observed": 0.8982118294360385,
+          "exercises": 3635
+        },
+        {
+          "predicted": 0.980851284246267,
+          "observed": 0.9110776816681292,
+          "exercises": 23931
+        }
+      ]
+    }
+  },
+  "cold_start": {
+    "0": {
+      "held_out": {
+        "Population curve": {
+          "rows": 309,
+          "exercises": 790,
+          "nll": 0.5452834562616953,
+          "mae": 0.27587131421149375
+        },
+        "Half-life regression": {
+          "rows": 309,
+          "exercises": 790,
+          "nll": 0.5597645580545749,
+          "mae": 0.27575227724858525
+        },
+        "Personalized HLR": {
+          "rows": 309,
+          "exercises": 790,
+          "nll": 0.6568514895345142,
+          "mae": 0.3365228263877047
+        }
+      },
+      "training_cohort": {
+        "Population curve": {
+          "rows": 981,
+          "exercises": 2366,
+          "nll": 0.6752675225768848,
+          "mae": 0.2803742748775502
+        },
+        "Half-life regression": {
+          "rows": 981,
+          "exercises": 2366,
+          "nll": 0.6851142596196645,
+          "mae": 0.27576868179533803
+        },
+        "Personalized HLR": {
+          "rows": 981,
+          "exercises": 2366,
+          "nll": 0.8201454553286227,
+          "mae": 0.32814467639241335
+        }
+      }
+    },
+    "1\u20135": {
+      "held_out": {
+        "Population curve": {
+          "rows": 860,
+          "exercises": 1960,
+          "nll": 0.7640921616776732,
+          "mae": 0.15835518646612692
+        },
+        "Half-life regression": {
+          "rows": 860,
+          "exercises": 1960,
+          "nll": 0.7610932216751412,
+          "mae": 0.1560681038977915
+        },
+        "Personalized HLR": {
+          "rows": 860,
+          "exercises": 1960,
+          "nll": 0.7353197488005504,
+          "mae": 0.17528510077230544
+        }
+      },
+      "training_cohort": {
+        "Population curve": {
+          "rows": 2938,
+          "exercises": 6411,
+          "nll": 0.5546267082602983,
+          "mae": 0.15628362922561986
+        },
+        "Half-life regression": {
+          "rows": 2938,
+          "exercises": 6411,
+          "nll": 0.5546241775993487,
+          "mae": 0.1518932537895615
+        },
+        "Personalized HLR": {
+          "rows": 2938,
+          "exercises": 6411,
+          "nll": 0.5587617524457852,
+          "mae": 0.17298544338086613
+        }
+      }
+    },
+    "6\u201320": {
+      "held_out": {
+        "Population curve": {
+          "rows": 1722,
+          "exercises": 2757,
+          "nll": 0.5669829418073135,
+          "mae": 0.12252139290681809
+        },
+        "Half-life regression": {
+          "rows": 1722,
+          "exercises": 2757,
+          "nll": 0.5622685614768168,
+          "mae": 0.12340716487709405
+        },
+        "Personalized HLR": {
+          "rows": 1722,
+          "exercises": 2757,
+          "nll": 0.5462737226650565,
+          "mae": 0.13791329573436564
+        }
+      },
+      "training_cohort": {
+        "Population curve": {
+          "rows": 4682,
+          "exercises": 8367,
+          "nll": 0.47440294127139104,
+          "mae": 0.12869321251527746
+        },
+        "Half-life regression": {
+          "rows": 4682,
+          "exercises": 8367,
+          "nll": 0.4679231975380265,
+          "mae": 0.12527336228879177
+        },
+        "Personalized HLR": {
+          "rows": 4682,
+          "exercises": 8367,
+          "nll": 0.4621723515678426,
+          "mae": 0.1457232167819594
+        }
+      }
+    },
+    ">20": {
+      "held_out": {
+        "Population curve": {
+          "rows": 1549,
+          "exercises": 2238,
+          "nll": 0.7114713245270006,
+          "mae": 0.12601253033107634
+        },
+        "Half-life regression": {
+          "rows": 1549,
+          "exercises": 2238,
+          "nll": 0.7102822539720679,
+          "mae": 0.12594223319209122
+        },
+        "Personalized HLR": {
+          "rows": 1549,
+          "exercises": 2238,
+          "nll": 0.681816223495409,
+          "mae": 0.13255063778820178
+        }
+      },
+      "training_cohort": {
+        "Population curve": {
+          "rows": 4504,
+          "exercises": 7545,
+          "nll": 0.5964816115871152,
+          "mae": 0.1440761688508168
+        },
+        "Half-life regression": {
+          "rows": 4504,
+          "exercises": 7545,
+          "nll": 0.5794449389044493,
+          "mae": 0.1425842536472519
+        },
+        "Personalized HLR": {
+          "rows": 4504,
+          "exercises": 7545,
+          "nll": 0.5438595298865951,
+          "mae": 0.16899909562555368
+        }
+      }
+    }
+  },
+  "validation_nll": {
+    "4": 0.5743159121763239,
+    "16": 0.5654957023618657
+  },
+  "learner_effect_ablation": {
+    "rows": 17545,
+    "exercises": 32434,
+    "nll": 0.5756719971099331,
+    "mae": 0.16664000296483622
+  },
+  "personalized_gain_nll_ci95": [
+    -0.013237297814023366,
+    0.013916812139278293
+  ],
+  "regularization": 16
+}

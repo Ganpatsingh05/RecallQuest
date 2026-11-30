@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecallQuest capstone research poster</title>
+<style>
+  @page { size: A3 landscape; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 1450px; padding: 30px; color: #183a30; background: #f1f7f2;
+         font: 16px/1.45 "Segoe UI", sans-serif; }
+  header { background: #153f34; color: #fff; padding: 25px 32px; border-radius: 14px; }
+  header p, header h1 { margin: 0; }
+  h1 { font-size: 48px; letter-spacing: -.05em; }
+  h2 { margin: 0 0 8px; line-height: 1.15; font-size: 22px; }
+  h3, p { margin: 0 0 9px; }
+  .lead { font-size: 21px; color: #cff1df; }
+  .grid { display: grid; grid-template-columns: 1fr 1.2fr 1.05fr; gap: 14px; margin-top: 14px; }
+  .column { display: flex; flex-direction: column; gap: 14px; }
+  article, aside { background: white; border: 1px solid #d7e7dc; border-radius: 12px; padding: 17px 19px; }
+  aside { margin-top: 14px; }
+  .emphasis { background: #dff1e7; }
+  ul { margin: 0; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+  th, td { padding: 6px 4px; border-bottom: 1px solid #dce7e0; }
+  footer { font-size: 12px; margin-top: 12px; }
+  a { color: #145d48; }
+  @media (max-width: 950px) { .grid { grid-template-columns: 1fr; } body { padding: 15px; } }
+  @media print { body { padding: 0; max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>RecallQuest</h1>
+  <p class="lead">Personalized Python practice with adaptive games and spaced repetition</p>
+</header>
+<main>
+  <div class="grid">
+    <div class="column">
+      <article>
+        <h2>Problem</h2>
+        <p>Uniform revision schedules treat familiar and fragile concepts alike. A quiz score measures present performance, while review timing depends on how recall changes over time.</p>
+      </article>
+      <article>
+        <h2>Learning workflow</h2>
+        <ol>
+          <li>Set a daily study budget and learn a concept.</li>
+          <li>Estimate recall with an exponential forgetting curve.</li>
+          <li>Rank quests using recall risk, importance, uncertainty and duration.</li>
+          <li>Practice and record the first attempt before hints.</li>
+          <li>Update recall readiness, durable mastery and the due time.</li>
+        </ol>
+      </article>
+      <article>
+        <h2>Prototype</h2>
+        <p>80 concepts across eight topics, four practice formats, delayed checks, a memory map and an interactive forgetting curve.</p>
+        <p>React and FastAPI use PostgreSQL to store signed-in learners’ reviews. SciPy and scikit-learn run the offline benchmark.</p>
+      </article>
+    </div>
+    <div class="column">
+      <article>
+        <h2>Vocabulary prediction</h2>
+        <p>Chronological future holdout with 17,545 events and 32,434 exercises. The benchmark also withholds entire learners during fitting and validation.</p>
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">NLL</th><th scope="col">MAE</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Population curve</th><td>.5768</td><td>.1489</td></tr>
+            <tr><th scope="row">Logistic regression</th><td><strong>.3089</strong></td><td>.1650</td></tr>
+            <tr><th scope="row">Half-life regression</th><td>.5715</td><td><strong>.1466</strong></td></tr>
+            <tr><th scope="row">Personalized HLR</th><td>.5699</td><td>.1693</td></tr>
+          </tbody>
+        </table>
+        <p>Lower is better. NLL is per exercise. MAE is per event.</p>
+      </article>
+      <article class="emphasis">
+        <h2>Prediction result</h2>
+        <p>The personalized model’s gain over HLR had a 95% interval from −0.01324 to +0.01392 NLL per exercise. This comparison did not establish improved prediction from adding individual effects.</p>
+      </article>
+    </div>
+    <div class="column">
+      <article>
+        <h2>Budget matched simulation</h2>
+        <p>At eight minutes per day, each policy received 224 review slots. Expected items retained out of 40 after 48 hours:</p>
+        <table>
+          <thead><tr><th scope="col">Policy</th><th scope="col">Expected retained</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fixed intervals</th><td>21.47</td></tr>
+            <tr><th scope="row">SM-2</th><td>21.16</td></tr>
+            <tr><th scope="row">Adaptive threshold</th><td>18.90</td></tr>
+            <tr><th scope="row">Uncertainty-aware</th><td>19.69</td></tr>
+            <tr><th scope="row">Without mastery gate</th><td>18.90</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="emphasis">
+        <h2>Scheduling result</h2>
+        <p>Adding uncertainty improved the reference adaptive policy. Its expected retention was 1.46 items below SM-2, with a 95% paired interval from −1.69 to −1.23.</p>
+      </article>
+    </div>
+  </div>
+  <aside><strong>Research boundary</strong> The prediction benchmark uses vocabulary data. The Python app uses a heuristic prior. A controlled pilot is required to estimate learning and engagement effects from game routing.</aside>
+</main>
+<footer>Data and method: Settles &amp; Meeder (2016), <a href="https://aclanthology.org/P16-1174/">A Trainable Spaced Repetition Model for Language Learning</a>.
+  <a href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/N8XJME">Duolingo study traces</a> under CC BY-NC 4.0.
+  Reproduction details appear in the repository research report.</footer>
+</body>
+</html>
