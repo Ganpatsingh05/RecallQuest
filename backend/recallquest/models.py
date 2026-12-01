@@ -35,6 +35,7 @@ class RateBucket(Base):
 class Topic(Base):
     __tablename__ = "topics"
     id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    subject: Mapped[str] = mapped_column(String(20), index=True, server_default="python")
     position: Mapped[int] = mapped_column(Integer)
     name: Mapped[str] = mapped_column(String(100))
     summary: Mapped[str] = mapped_column(Text)

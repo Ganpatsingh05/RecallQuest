@@ -83,6 +83,31 @@ def test_learner_can_choose_a_supported_game_and_sequence_stays_gated(learner):
     assert client.post("/api/sessions", json={"item_id": "recursion-1", "game": "sequence"}).status_code == 409
 
 
+def test_switching_subjects_preserves_separate_practice_and_a_shared_budget(learner):
+    client, _ = learner
+    assert {subject["id"] for subject in client.get("/api/subjects").json()} == {"python", "dsa"}
+    python_item, python_round = start(client)
+    assert send(client, python_round, key_for(python_round)).status_code == 200
+
+    assert client.patch("/api/me", json={"subject": "dsa"}).json()["settings"]["subject"] == "dsa"
+    assert client.get("/api/quests/today").json()["spent"] == 2
+    assert len(client.get("/api/items").json()) == 36
+    assert all(topic["id"].startswith("dsa-") for topic in client.get("/api/topics").json())
+    assert client.get("/api/analytics").json()["reviewed"] == 0
+    assert client.get(f"/api/items/{python_item}/curve").status_code == 404
+    assert client.post("/api/sessions", json={"item_id": python_item}).status_code == 404
+
+    dsa_item, dsa_round = start(client)
+    assert dsa_item.startswith("dsa-")
+    assert send(client, dsa_round, key_for(dsa_round)).json()["correct"]
+    assert client.get(f"/api/items/{dsa_item}/curve").json()["model_version"] == "dsa-prior-1"
+
+    assert client.patch("/api/me", json={"subject": "python"}).status_code == 200
+    assert client.get("/api/analytics").json()["reviewed"] == 1
+    assert client.get("/api/quests/today").json()["spent"] == 4
+    assert client.get(f"/api/items/{python_item}/curve").json()["points"]
+
+
 def test_attempt_hints_idempotency_and_ownership(learner):
     client, user = learner
     item, session = start(client)

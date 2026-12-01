@@ -40,7 +40,7 @@ export default function Progress({ analytics }: { analytics: Analytics }) {
       {analytics.achievements.length ? <ul className="achievement-list">{analytics.achievements.map(name => <li className="tag" key={name}>{name}</li>)}</ul> :
         <p className="muted">Complete your first quest to earn an achievement.</p>}</div>
     <div className="card padded chart-card"><h2>Prediction benchmark</h2>
-      <p>The Duolingo vocabulary benchmark uses chronological holdouts. Python quests use {analytics.model_version}.</p>
+      <p>The benchmark tests recall predictions on later Duolingo vocabulary reviews. Your selected subject uses {analytics.model_version} for recall estimates.</p>
       {fault && <p className="error" role="alert">{fault}</p>}
       {!research && !fault && <p role="status">Loading benchmark…</p>}
       {research && !benchmark && <p className="muted">Benchmark results have not been imported.</p>}

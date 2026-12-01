@@ -11,9 +11,9 @@ from .auth import DUMMY_HASH, current_user, digest, lock_user, open_login, passw
 from .config import COOKIE_NAME, DEMO_ENABLED
 from .db import get_db
 from .models import Item, Login, Review, State, User
-from .policy import DAY, TARGET, predict
-from .schemas import Attempt, Credentials, Diagnostic, Register, Settings, Start
-from .service import agenda, analytics, catalog, finish, hint, now, owned_session, start_session, submit
+from .policy import DAY, MODEL_VERSIONS, TARGET, predict
+from .schemas import SUBJECTS, Attempt, Credentials, Diagnostic, Register, Settings, Start
+from .service import active_item, active_subject, agenda, analytics, catalog, finish, hint, now, owned_session, start_session, subject_item_ids, submit
 
 router = APIRouter()
 DB = Annotated[object, Depends(get_db)]
@@ -91,7 +91,7 @@ def delete_account(response: Response, db: DB, user: Learner):
 
 @router.get("/subjects")
 def subjects(user: Learner):
-    return [{"id": "python", "name": "Python fundamentals"}]
+    return [{"id": key, "name": name} for key, name in SUBJECTS.items()]
 
 
 @router.get("/topics")
@@ -102,7 +102,7 @@ def topics(db: DB, user: Learner):
 
 @router.get("/items")
 def items(db: DB, user: Learner, topic_id: str | None = None):
-    statement = select(Item).order_by(Item.id)
+    statement = select(Item).where(Item.id.in_(subject_item_ids(active_subject(user)))).order_by(Item.id)
     if topic_id:
         statement = statement.where(Item.topic_id == topic_id)
     return [{"id": i.id, "topic_id": i.topic_id, "concept": i.concept, "version": i.version}
@@ -160,12 +160,10 @@ def progress(db: DB, user: Learner):
 
 @router.get("/items/{item_id}/curve")
 def memory_curve(item_id: str, db: DB, user: Learner):
-    item = db.get(Item, item_id)
-    if not item:
-        raise HTTPException(404, "Concept unavailable.")
+    item = active_item(db, user, item_id)
     state = db.get(State, (user.id, item_id))
     at = now()
-    current = predict(state, at)
+    current = predict(state, at, MODEL_VERSIONS[active_subject(user)])
     horizon = max(7, min(180, round(current.half_life * 2)))
     points = []
     if state:

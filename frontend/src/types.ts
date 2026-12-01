@@ -4,8 +4,11 @@ export const games: Record<Game, string> = {
   sequence: 'Sequence Master', probe: 'Recall Check', baseline: 'Baseline Check',
 };
 
+export const subjectNames = { python: 'Python fundamentals', dsa: 'Data Structures and Algorithms (DSA)' } as const;
+export type Subject = keyof typeof subjectNames;
+
 export interface Settings {
-  subject: 'python'; goal: string; budget: number; reduced_motion: boolean;
+  subject: Subject; goal: string; budget: number; reduced_motion: boolean;
   show_timer: boolean; contrast: boolean; onboarded: boolean;
 }
 export interface User { id: string; name: string; email: string; synthetic: boolean; settings: Settings }
