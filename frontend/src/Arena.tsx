@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Lightbulb, Pause, RotateCcw } from 'lucide-react';
 import { api, errorMessage, formatDue } from './api';
+import FixMachine from './FixMachine';
 import type { Feedback, Session } from './types';
 import { games } from './types';
 
@@ -20,7 +21,8 @@ export default function Arena({ session, showTimer, close, baseline }: {
   const previous = useRef<Submission | undefined>(undefined);
   const feedbackPanel = useRef<HTMLDivElement>(null);
   const ready = prompt.kind === 'match' ? prompt.labels.every((_, i) => answer[i]) :
-    prompt.kind === 'sequence' ? answer.length === prompt.options.length : Boolean(answer[0]?.trim());
+    prompt.kind === 'sequence' ? answer.length === prompt.options.length :
+    prompt.kind === 'machine' ? Boolean(answer[0]) && Boolean(answer[1]) : Boolean(answer[0]?.trim());
   const canRetry = feedback?.can_retry;
   const done = !!feedback && !canRetry;
 
@@ -100,6 +102,8 @@ export default function Arena({ session, showTimer, close, baseline }: {
                 <option value="">Choose a definition</option>
                 {prompt.options.map(option => <option disabled={answer.includes(option) && option !== answer[index]} key={option}>{option}</option>)}
               </select></div>)}</div>}
+            {prompt.kind === 'machine' && prompt.machine && <FixMachine machine={prompt.machine} answer={answer}
+              setAnswer={setAnswer} trace={feedback?.trace} error={feedback?.error} />}
             {prompt.kind === 'sequence' && <>
               <ol className="sequence">{answer.map(step => <li key={step}>{step}</li>)}</ol>
               <div className="choices">{prompt.options.filter(option => !answer.includes(option)).map(option =>

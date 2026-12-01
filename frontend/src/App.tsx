@@ -180,6 +180,9 @@ function SettingsForm({ settings, pending, save, onboarding }: {
       <label className="field">Subject<select value={draft.subject} onChange={() => {}}><option value="python">Python fundamentals</option></select></label>
       <label className="field">Learning goal<select value={draft.goal} onChange={event => setDraft({ ...draft, goal: event.target.value })}>
         <option>Strengthen fundamentals</option><option>Build a daily habit</option><option>Prepare for an exam</option></select></label>
+      <label className="field">Game theme<select value={draft.theme ?? ''} onChange={event => setDraft({ ...draft, theme: event.target.value })}>
+        {[['', 'No theme'], ['football', 'Football'], ['cricket', 'Cricket'], ['space', 'Space missions'], ['cooking', 'Cooking'],
+          ['music', 'Music'], ['gaming', 'Gaming']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       <label className="field">Daily budget (minutes)<input type="number" min={2} max={60} required value={draft.budget || ''}
         onChange={event => setDraft({ ...draft, budget: Number(event.target.value) })} /></label>
     </div>

@@ -1,10 +1,10 @@
-import { Activity, ArrowRight, BookOpen, Brain, Clock3, Flame, Layers, Sparkles, Zap } from 'lucide-react';
+import { Activity, ArrowRight, BookOpen, Brain, Clock3, Flame, Layers, Sparkles, Wrench, Zap } from 'lucide-react';
 import { useState } from 'react';
 import type { Analytics, Game, Plan, Quest, User } from './types';
 import { games } from './types';
 import { percent } from './api';
 
-const icons = { match: Layers, rush: Zap, gap: BookOpen, sequence: Activity, probe: Brain, baseline: Brain };
+const icons = { match: Layers, rush: Zap, gap: BookOpen, sequence: Activity, fix: Wrench, probe: Brain, baseline: Brain };
 
 export default function Dashboard({ user, analytics, plan, start, setBudget, pending }: {
   user: User; analytics: Analytics; plan: Plan; start: (item: string, game: Game) => void;

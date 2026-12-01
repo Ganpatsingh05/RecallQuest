@@ -34,6 +34,13 @@ def seed_demos(db):
                          uncertainty=.12, mastery=2 if name == "Maya" else 4,
                          seen=4 if name == "Maya" else 16, successes=3 if name == "Maya" else 15,
                          game="rush", model_version=MODEL_VERSION))
+        # Concepts that have a Fix the Machine game, due now so the game appears in today's plan.
+        for item in ["values-6", "loops-7", "loops-8", "stacks-4", "stacks-7"]:
+            last = now() - int(DAY * 2.4)
+            db.add(State(user_id=user.id, item_id=item, last=last, due=last + interval(5.0), half_life=5.0,
+                         uncertainty=.12, mastery=2 if name == "Maya" else 4,
+                         seen=4 if name == "Maya" else 16, successes=3 if name == "Maya" else 15,
+                         game="rush", model_version=MODEL_VERSION))
         db.commit()
 
 

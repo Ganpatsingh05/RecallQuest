@@ -27,6 +27,7 @@ class Register(Credentials):
 class Settings(BaseModel):
     subject: Literal["python"] = "python"
     goal: Literal["Build a daily habit", "Prepare for an exam", "Strengthen fundamentals"] = "Strengthen fundamentals"
+    theme: Literal["", "football", "cricket", "space", "cooking", "music", "gaming"] = ""
     budget: int = Field(default=12, ge=2, le=60)
     reduced_motion: bool = False
     show_timer: bool = False
@@ -37,7 +38,7 @@ class Settings(BaseModel):
 class Start(BaseModel):
     item_id: str = Field(min_length=1, max_length=65)
     budget: int | None = Field(default=None, ge=2, le=60)
-    game: Literal["match", "rush", "gap", "sequence"] | None = None
+    game: Literal["match", "rush", "gap", "sequence", "fix"] | None = None
 
 
 class Diagnostic(Start):

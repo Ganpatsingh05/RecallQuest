@@ -116,6 +116,7 @@ class Review(Base):
     level: Mapped[int] = mapped_column(Integer)
     policy_version: Mapped[str] = mapped_column(String(40))
     response: Mapped[dict] = mapped_column(JSON)
+    details: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
 class Reward(Base):
