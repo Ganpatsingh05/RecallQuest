@@ -2,7 +2,7 @@ import numpy as np
 
 from research.features import DTYPE, history_features, prior_sessions
 from research.simulate import compare
-from research.train import fit_hlr, infer_hlr, score
+from research.train import classification_scores, fit_hlr, infer_hlr, score
 
 
 def test_features_do_not_include_current_session():
@@ -24,6 +24,15 @@ def test_artifact_inference_has_unseen_id_fallback():
     predicted = infer_hlr(model, unseen)
     assert np.all((predicted > 0) & (predicted < 1))
     assert score(unseen, predicted)["nll"] > 0
+
+
+def test_classification_counts_individual_outcomes_in_each_event():
+    rows = np.array([(1, 1, 100, .5, 4, 2, 6, 5), (1, 2, 100, .2, 1, 1, 3, 1)], dtype=DTYPE)
+    result = classification_scores(rows, np.array([.50, .49]))
+    assert result["confusion_matrix"] == {
+        "true_positive": 5, "false_positive": 1, "false_negative": 1, "true_negative": 2,
+    }
+    assert result["accuracy"] == 7 / 9
 
 
 def test_simulation_uses_equal_time_and_reproduces():

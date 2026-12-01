@@ -26,16 +26,18 @@ The sample contains 1,086 learners and 6,362 lexemes, with no duplicate or inval
 
 ## Held-out evidence
 
-| Model | NLL / exercise | Event MAE |
-| --- | ---: | ---: |
-| Population exponential curve | 0.5768 | 0.1489 |
-| Logistic regression | 0.3089 | 0.1650 |
-| Half-life regression | 0.5715 | 0.1466 |
-| Personalized HLR | 0.5699 | 0.1693 |
+| Model | NLL / exercise | Event MAE | Accuracy / exercise |
+| --- | ---: | ---: | ---: |
+| Population exponential curve | 0.5768 | 0.1489 | 88.04% |
+| Logistic regression | 0.3089 | 0.1650 | 90.60% |
+| Half-life regression | 0.5715 | 0.1466 | 88.18% |
+| Personalized HLR | 0.5699 | 0.1693 | 86.93% |
 
 The run used 63,362 train events, 12,519 validation events and 17,545 future test events with 32,434 test exercises. The test includes 4,440 events from the explicitly held-out learner cohort. L2 strength 16 was selected over 4 by validation NLL before inspecting the test. Zero-centered user and lexeme effects handle unseen IDs. The 95% paired bootstrap interval, clustered by learner, for personalized HLR’s NLL gain relative to pooled HLR was −0.01324 to +0.01392. Removing the learner effect yielded 0.5757 NLL and 0.1666 MAE. The JSON includes cold-start rows, calibration bins and sample counts. The compact programming model available in the application uses a heuristic uncertainty band.
 
 This benchmark highlights two choices. NLL weights exercises and heavily penalizes confident errors. Event MAE weights each review event equally. Near-zero gaps also restrict what an exponential forgetting curve can predict, because it tends toward one as the gap tends to zero. The binomial metric omits the model-independent combinatorial constant and uses probabilities clipped away from zero and one.
+
+Exercise accuracy counts correct recall and forget predictions at a 50% recall threshold. Each event supplies one predicted probability and the counts of recalled and forgotten exercises. Its prediction applies to each exercise in that event. The confusion matrix uses actual outcomes as rows and predicted outcomes as columns. The accuracy of always predicting recall is shown alongside the model scores because recalls are more common in this test set.
 
 ## Scheduler simulation
 

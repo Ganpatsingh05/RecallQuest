@@ -43,7 +43,13 @@ export interface Curve {
 export interface Research {
   benchmark: {
     source: string; split: { test: number }; personalized_gain_nll_ci95: number[];
-    models: Record<string, { nll: number; mae: number; calibration: { predicted: number; observed: number }[] }>;
+    classification_threshold?: number;
+    always_recall_accuracy?: number;
+    models: Record<string, {
+      nll: number; mae: number; accuracy?: number;
+      confusion_matrix?: { true_positive: number; false_positive: number; false_negative: number; true_negative: number };
+      calibration: { predicted: number; observed: number }[];
+    }>;
   } | null;
   simulation: { source: string; rows: { policy: string; budget: number; forgetting_scale: number; retained: number; ci95: number[]; minutes: number }[] } | null;
 }

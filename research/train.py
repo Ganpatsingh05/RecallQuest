@@ -10,6 +10,8 @@ from sklearn.linear_model import LogisticRegression
 
 from .features import SCHEMA, history_features, logistic_features, prior_sessions, read_traces
 
+RECALL_THRESHOLD = 0.5
+
 
 def probabilities(log_half, days):
     return np.clip(np.exp2(-np.maximum(days, 1 / 86400) / np.exp2(np.clip(log_half, -8, 12))), 1e-7, 1 - 1e-7)
@@ -79,6 +81,24 @@ def score(rows, p):
             "mae": float(np.abs(rows["correct"] / rows["total"] - p).mean())}
 
 
+def classification_scores(rows, probabilities):
+    # All exercises in one event share the event's prediction. Count their
+    # individual outcomes without turning the entire event into one label.
+    predicts_recall = probabilities >= RECALL_THRESHOLD
+    recalled = rows["correct"]
+    forgotten = rows["total"] - recalled
+    matrix = {
+        "true_positive": int(recalled[predicts_recall].sum()),
+        "false_positive": int(forgotten[predicts_recall].sum()),
+        "false_negative": int(recalled[~predicts_recall].sum()),
+        "true_negative": int(forgotten[~predicts_recall].sum()),
+    }
+    return {
+        "accuracy": (matrix["true_positive"] + matrix["true_negative"]) / sum(matrix.values()),
+        "confusion_matrix": matrix,
+    }
+
+
 def calibration(rows, p):
     result = []
     for index in range(10):
@@ -134,7 +154,8 @@ def benchmark(data, description):
         "Half-life regression": infer_hlr(hlr, test),
         "Personalized HLR": infer_hlr(chosen, test),
     }
-    comparison = {name: {**score(test, values), "calibration": calibration(test, values)}
+    comparison = {name: {**score(test, values), **classification_scores(test, values),
+                         "calibration": calibration(test, values)}
                   for name, values in predictions.items()}
     prior = prior_sessions(data)[mask]
     bands = {"0": prior == 0, "1–5": (prior >= 1) & (prior <= 5),
@@ -154,6 +175,8 @@ def benchmark(data, description):
                                  "train_through": int(first), "validation_through": int(last),
                                  "excluded_held_out_pretest": int((~mask & cold).sum())},
         "models": comparison, "cold_start": cold_start,
+        "classification_threshold": RECALL_THRESHOLD,
+        "always_recall_accuracy": float(test["correct"].sum() / test["total"].sum()),
         "validation_nll": {str(m["regularization"]): score(val, infer_hlr(m, val))["nll"] for m in candidates},
         "learner_effect_ablation": score(test, infer_hlr(ablated, test)),
         "personalized_gain_nll_ci95": gain_interval(test, predictions["Personalized HLR"], predictions["Half-life regression"]),

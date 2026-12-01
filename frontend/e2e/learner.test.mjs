@@ -65,6 +65,11 @@ test('registers, onboards, practices, studies the curve and deletes personal dat
   await expect(page.getByRole('heading', { name: 'Array', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Memory map' }).click();
   await expect(page.getByRole('heading', { name: 'Trees and graphs' })).toBeVisible();
+  await page.getByRole('link', { name: 'Progress' }).click();
+  await expect(page.getByRole('columnheader', { name: 'Accuracy / exercise' })).toBeVisible();
+  await expect(page.getByText('Personalized HLR confusion matrix · Exercise counts')).toBeVisible();
+  await page.getByLabel('Model to inspect').selectOption('Logistic regression');
+  await expect(page.getByText('Logistic regression confusion matrix · Exercise counts')).toBeVisible();
   await page.getByRole('link', { name: 'Settings' }).click();
   await expect(page.getByLabel('Subject', { exact: true })).toHaveValue('dsa');
   page.once('dialog', dialog => dialog.accept());

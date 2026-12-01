@@ -4,6 +4,8 @@ import { api, errorMessage, percent } from './api';
 import { Heading } from './App';
 import type { Analytics, Research } from './types';
 
+const accuracyPercent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 2 });
+
 export default function Progress({ analytics }: { analytics: Analytics }) {
   const [research, setResearch] = useState<Research>();
   const [fault, setFault] = useState('');
@@ -17,6 +19,8 @@ export default function Progress({ analytics }: { analytics: Analytics }) {
     return () => controller.abort();
   }, []);
   const benchmark = research?.benchmark;
+  const selectedModel = benchmark?.models[model];
+  const matrix = selectedModel?.confusion_matrix;
   const simulation = research?.simulation;
   return <>
     <Heading title="Progress" description="Track practice, delayed recall and the evidence behind RecallQuest." />
@@ -46,14 +50,31 @@ export default function Progress({ analytics }: { analytics: Analytics }) {
       {research && !benchmark && <p className="muted">Benchmark results have not been imported.</p>}
       {benchmark && <>
         <div className="table-wrap"><table><caption>{benchmark.split.test.toLocaleString()} held-out vocabulary events</caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">NLL / exercise</th><th scope="col">Event MAE</th></tr></thead>
+          <thead><tr><th scope="col">Model</th><th scope="col">NLL / exercise</th><th scope="col">Event MAE</th>
+            <th scope="col">Accuracy / exercise</th></tr></thead>
           <tbody>{Object.entries(benchmark.models).map(([name, result]) => <tr key={name}>
-            <th scope="row">{name}</th><td>{result.nll.toFixed(4)}</td><td>{result.mae.toFixed(4)}</td></tr>)}</tbody></table></div>
+            <th scope="row">{name}</th><td>{result.nll.toFixed(4)}</td><td>{result.mae.toFixed(4)}</td>
+            <td>{result.accuracy === undefined ? 'Unavailable' : accuracyPercent.format(result.accuracy)}</td>
+          </tr>)}</tbody></table></div>
+        {benchmark.classification_threshold !== undefined && <p>Accuracy is the share of exercises classified correctly.
+          The model predicts recall at {percent(benchmark.classification_threshold)} probability or higher.
+          {benchmark.always_recall_accuracy !== undefined && <> Always predicting recall scores{' '}
+            {accuracyPercent.format(benchmark.always_recall_accuracy)} on this test set.</>}
+        </p>}
         <p>Personalized HLR improvement over HLR, 95% bootstrap interval: {benchmark.personalized_gain_nll_ci95.map(item => item.toFixed(4)).join(' to ')} NLL per exercise.</p>
-        <label className="field filter">Calibration model<select value={model} onChange={event => setModel(event.target.value)}>
+        <label className="field filter">Model to inspect<select aria-label="Model to inspect" value={model} onChange={event => setModel(event.target.value)}>
           {Object.keys(benchmark.models).map(name => <option key={name}>{name}</option>)}</select></label>
+        {matrix && <div className="table-wrap"><table>
+          <caption>{model} confusion matrix · Exercise counts</caption>
+          <thead><tr><th scope="col">Actual outcome</th><th scope="col">Predicted recall</th>
+            <th scope="col">Predicted forgetting</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Recalled</th><td>{matrix.true_positive.toLocaleString()}</td><td>{matrix.false_negative.toLocaleString()}</td></tr>
+            <tr><th scope="row">Forgotten</th><td>{matrix.false_positive.toLocaleString()}</td><td>{matrix.true_negative.toLocaleString()}</td></tr>
+          </tbody>
+        </table></div>}
         <div role="img" aria-label={`Observed accuracy against predicted recall for ${model}.`}>
-          <ResponsiveContainer width="100%" height={225}><LineChart data={benchmark.models[model]?.calibration}>
+          <ResponsiveContainer width="100%" height={225}><LineChart data={selectedModel?.calibration}>
             <CartesianGrid stroke="#e3ebe6" /><XAxis type="number" dataKey="predicted" domain={[0, 1]} tickFormatter={percent} />
             <YAxis type="number" domain={[0, 1]} tickFormatter={percent} width={50} /><Tooltip formatter={(value: number) => percent(value)} />
             <Line dataKey="observed" name="Observed recall" stroke="#127354" strokeWidth={2} isAnimationActive={false} />
