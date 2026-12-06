@@ -157,3 +157,42 @@ td, th { padding: 9px 10px; border-bottom: 1px solid var(--line); }thead { backg
   .quest-game { grid-column: 2; grid-row: 2; }.quest .icon-button { grid-column: 3; grid-row: 1 / span 2; }
   .topic-grid, .settings-grid { grid-template-columns: 1fr; }.match-row { grid-template-columns: 1fr; }.event-list > li { flex-wrap: wrap; }
 }
+
+/* Fix the Machine */
+.fm { display: grid; gap: 14px; margin: 18px 0; }
+.fm-story { color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 62ch; }
+.fm-bench { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
+.fm-console, .fm-board { border-radius: 12px; padding: 14px; background: #13211c; color: #d9efe3; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.fm-console h2, .fm-board h2 { margin: 0 0 10px; font: 600 12px/1.2 "Inter", "Segoe UI", sans-serif; letter-spacing: 0; color: #8fb8a5; }
+.fm-console ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.fm-line { width: 100%; display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: inherit; text-align: left; font-family: inherit; }
+.fm-line b { width: 1.4em; color: #6f9a86; font-weight: 500; text-align: right; }
+.fm-line code { font-size: 14px; }
+.fm-line s { margin-left: auto; color: #6f9a86; font-size: 12px; }
+.fm-line:hover { background: #1b2f28; }
+.fm-line.running { background: #20382f; }
+.fm-line.picked { border-color: #e8b84d; background: #2a2a1c; }
+.fm-line.picked code { color: #f3d27a; }
+.fm-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.fm-controls button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #365a4b;
+  background: #1b2f28; color: #d9efe3; font-size: 13px; }
+.fm-controls .fm-run { background: #d9efe3; color: #13211c; border-color: #d9efe3; font-weight: 650; }
+.fm-reg { display: grid; grid-template-columns: 5.5em 1fr; align-items: center; gap: 4px 10px; padding: 9px 10px; border-radius: 8px; border: 1px solid #25403a; margin-bottom: 8px; }
+.fm-reg small { grid-column: 2; color: #8fb8a5; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.fm-reg.ok { border-color: #66d19e; background: #173226; }
+.fm-reg.off { border-color: #f08a5d; background: #33211a; }
+.fm-name { color: #8fb8a5; font-size: 13px; }
+.fm-num { font-size: 22px; font-weight: 600; }
+.fm-list { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.fm-list i { font-style: normal; padding: 2px 8px; border-radius: 6px; background: #25403a; font-size: 14px; }
+.fm-list em { color: #6f9a86; font-size: 13px; }
+.fm-jam { margin-top: 6px; color: #f08a5d; font: 500 13px/1.4 "Inter", "Segoe UI", sans-serif; }
+.fm-parts { border: 1px dashed #b8cfc3; border-radius: 12px; padding: 12px 14px 14px; }
+.fm-parts legend { padding: 0 6px; font-size: 13px; color: var(--muted); }
+.fm-parts > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 9px; }
+.fm-part { padding: 12px; border: 1px solid #cfdfd5; border-radius: 9px; background: #fff; text-align: left; }
+.fm-part code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; }
+.fm-part:hover:enabled, .fm-part.picked { background: #fdf6e0; border-color: #c99a2e; }
+@media (max-width: 720px) { .fm-bench { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .fm * { transition: none; } }

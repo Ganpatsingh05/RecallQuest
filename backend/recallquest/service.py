@@ -7,6 +7,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 
 from .content import make_prompt
+from .games import generator, machine
 from .models import Item, Recommendation, Review, Reward, Session, State, Topic
 from .policy import COST, DAY, MODEL_VERSIONS, POLICY_VERSION, observe, predict, schedule
 
@@ -104,6 +105,13 @@ def start_session(db, user, item_id, budget, diagnostic=None, selected_game=None
         Review.user_id == user.id, Review.item_id == item_id, Review.stage == "first"
     )).all()
     prompt, key = make_prompt(db, item, quest["game"], quest["level"], len(prior), state is None)
+    if quest["game"] == "fix":
+        spec = generator.pick(item, user.settings.get("theme", ""))
+        if spec is None:
+            raise HTTPException(409, "No machine is available for this concept yet.")
+        prompt = {"concept": None, "instruction": item.definition if state is None else None, "text": spec.title,
+                  "kind": "machine", "options": [], "labels": [], "machine": machine.public(spec)}
+        key = [spec.model_dump_json()]
     if quest["game"] in {"probe", "baseline"}:
         probe = item.variants[0]
         prompt.update(text=probe["prompt"], kind="text", options=[], instruction=None,
@@ -125,6 +133,12 @@ def owned_session(db, user, session_id):
     if not session:
         raise HTTPException(404, "Session unavailable.")
     return session
+
+
+def reveal(session):
+    if session.prompt["kind"] == "machine":
+        return [machine.reveal(machine.MachineSpec.model_validate_json(session.answer_key[0]))]
+    return session.answer_key
 
 
 def normalize(text, kind, case_sensitive):
@@ -151,19 +165,32 @@ def submit(db, user, session_id, attempt):
         if used_minutes(db, user, at) + COST[session.game] > recommendation.budget:
             raise HTTPException(409, "Today’s quest budget has been reached.")
     kind = session.prompt["kind"]
-    if len(attempt.answer) != len(session.answer_key):
-        raise HTTPException(422, "Complete all answers before submitting.")
-    if kind != "text" and any(answer not in session.prompt["options"] for answer in attempt.answer):
-        raise HTTPException(422, "Choose from the available options.")
-    if kind in {"match", "sequence"} and len(set(attempt.answer)) != len(attempt.answer):
-        raise HTTPException(422, "Use each option once.")
-    case_sensitive = session.prompt.get("case_sensitive", False)
-    correct = all(normalize(answer, kind, case_sensitive) == normalize(key, kind, case_sensitive)
-                  for answer, key in zip(attempt.answer, session.answer_key))
+    details = graded = None
+    if kind == "machine":
+        spec = machine.MachineSpec.model_validate_json(session.answer_key[0])
+        try:
+            line, part = (int(value) for value in attempt.answer)
+        except ValueError:
+            line = part = -1
+        if not (0 <= line < len(spec.steps) and 0 <= part < len(spec.fixes)):
+            raise HTTPException(422, "Choose a line to replace and a replacement part.")
+        graded = machine.grade(spec, line, part)
+        correct = graded["correct"]
+        details = {"line": line, "part": part, "tags": graded["tags"]}
+    else:
+        if len(attempt.answer) != len(session.answer_key):
+            raise HTTPException(422, "Complete all answers before submitting.")
+        if kind != "text" and any(answer not in session.prompt["options"] for answer in attempt.answer):
+            raise HTTPException(422, "Choose from the available options.")
+        if kind in {"match", "sequence"} and len(set(attempt.answer)) != len(attempt.answer):
+            raise HTTPException(422, "Use each option once.")
+        case_sensitive = session.prompt.get("case_sensitive", False)
+        correct = all(normalize(answer, kind, case_sensitive) == normalize(key, kind, case_sensitive)
+                      for answer, key in zip(attempt.answer, session.answer_key))
     state = db.get(State, (user.id, session.item_id))
     item = db.get(Item, session.item_id)
     subject = db.get(Topic, item.topic_id).subject
-    independent = stage == "first" and kind in {"text", "sequence"} and not session.hinted
+    independent = stage == "first" and kind in {"text", "sequence", "machine"} and not session.hinted
     gap = max(0, at - state.last) if state else 0
     if stage == "first" and session.game == "probe" and gap < 2 * DAY:
         raise HTTPException(409, "This concept was practiced recently. Refresh your plan.")
@@ -193,13 +220,17 @@ def submit(db, user, session_id, attempt):
         "correct": correct, "independent": independent, "xp": xp,
         "can_retry": session.status == "retry",
         "explanation": item.definition if session.status == "done" else None,
-        "answer": session.answer_key if session.status == "done" else None,
+        "answer": reveal(session) if session.status == "done" else None,
         "due": state.due if state else None, "mastery": state.mastery if state else 0,
     }
+    if graded:
+        response.update(trace=graded["trace"], error=graded["error"])
+        if not correct:
+            response["explanation"] = graded["why"]
     db.add(Review(id=event_id, user_id=user.id, item_id=item.id, session_id=session.id, stage=stage, at=at,
                   elapsed_seconds=gap, latency_ms=max(0, at - session.started) * 1000,
                   answer=attempt.answer, correct=correct, independent=independent, hints=int(session.hinted),
-                  game=session.game, level=session.level, policy_version=POLICY_VERSION, response=response))
+                  game=session.game, level=session.level, policy_version=POLICY_VERSION, response=response, details=details))
     if xp:
         db.flush()
         db.add(Reward(event_id=event_id, user_id=user.id, at=at, xp=xp))
@@ -216,9 +247,12 @@ def hint(db, user, session_id):
     session.hinted = True
     item = db.get(Item, session.item_id)
     key = session.answer_key[0]
-    guidance = f"The first step is: {key}" if session.game == "sequence" else item.definition
-    if session.prompt["kind"] == "text":
-        guidance += f" The answer begins with {key[0]!r}."
+    if session.prompt["kind"] == "machine":
+        guidance = machine.hint(machine.MachineSpec.model_validate_json(key))
+    else:
+        guidance = f"The first step is: {key}" if session.game == "sequence" else item.definition
+        if session.prompt["kind"] == "text":
+            guidance += f" The answer begins with {key[0]!r}."
     db.commit()
     return {"hint": guidance}
 
@@ -233,7 +267,7 @@ def finish(db, user, session_id):
         db.commit()
     item = db.get(Item, session.item_id)
     return {**first.response, "can_retry": False, "explanation": item.definition,
-            "answer": session.answer_key}
+            "answer": reveal(session)}
 
 
 def day_label(at):

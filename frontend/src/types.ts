@@ -1,14 +1,14 @@
-export type Game = 'match' | 'rush' | 'gap' | 'sequence' | 'probe' | 'baseline';
+export type Game = 'match' | 'rush' | 'gap' | 'sequence' | 'fix' | 'probe' | 'baseline';
 export const games: Record<Game, string> = {
   match: 'Memory Match', rush: 'Recall Rush', gap: 'Fill the Gap',
-  sequence: 'Sequence Master', probe: 'Recall Check', baseline: 'Baseline Check',
+  sequence: 'Sequence Master', fix: 'Fix the Machine', probe: 'Recall Check', baseline: 'Baseline Check',
 };
 
 export const subjectNames = { python: 'Python fundamentals', dsa: 'Data Structures and Algorithms (DSA)' } as const;
 export type Subject = keyof typeof subjectNames;
 
 export interface Settings {
-  subject: Subject; goal: string; budget: number; reduced_motion: boolean;
+  subject: Subject; goal: string; theme?: string; budget: number; reduced_motion: boolean;
   show_timer: boolean; contrast: boolean; onboarded: boolean;
 }
 export interface User { id: string; name: string; email: string; synthetic: boolean; settings: Settings }
@@ -17,14 +17,19 @@ export interface Quest {
   available_games: Game[]; reason: string; minutes: number; due: number | null; p_recall: number | null;
 }
 export interface Plan { budget: number; spent: number; quests: Quest[] }
+export type Registers = Record<string, number | number[]>;
+export interface Machine {
+  theme: string; story: string; registers: string[]; steps: string[];
+  trace: Registers[]; expected: Registers; options: string[];
+}
 export interface Prompt {
   concept: string | null; instruction: string | null; text: string;
-  kind: 'text' | 'choice' | 'match' | 'sequence'; options: string[]; labels: string[];
+  kind: 'text' | 'choice' | 'match' | 'sequence' | 'machine'; options: string[]; labels: string[]; machine?: Machine;
 }
 export interface Session { id: string; item_id: string; game: Game; level: number; prompt: Prompt; status: string }
 export interface Feedback {
   correct: boolean; independent: boolean; xp: number; can_retry: boolean; explanation: string | null;
-  answer: string[] | null; due: number; mastery: number;
+  answer: string[] | null; due: number; mastery: number; trace?: Registers[]; error?: string | null;
 }
 export interface Concept { id: string; name: string; mastery: number; readiness: number | null; due: number | null }
 export interface Topic { id: string; name: string; summary: string; prerequisites: string[]; items: Concept[] }

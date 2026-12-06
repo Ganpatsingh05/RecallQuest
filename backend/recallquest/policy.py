@@ -2,14 +2,16 @@ from dataclasses import dataclass
 from math import log2, sqrt
 from datetime import datetime, timezone
 
+from .games.library import has_machine
+
 DAY = 86400
 TARGET = 0.8
 MODEL_VERSION = "python-prior-1"
 MODEL_VERSIONS = {"python": MODEL_VERSION, "dsa": "dsa-prior-1"}
 POLICY_VERSION = "budget-mastery-2"
 GAMES = {"match": "Memory Match", "rush": "Recall Rush", "gap": "Fill the Gap",
-         "sequence": "Sequence Master", "probe": "Recall Check", "baseline": "Baseline Check"}
-COST = {"match": 2, "rush": 1, "gap": 1, "sequence": 2, "probe": 1, "baseline": 1}
+         "sequence": "Sequence Master", "fix": "Fix the Machine", "probe": "Recall Check", "baseline": "Baseline Check"}
+COST = {"match": 2, "rush": 1, "gap": 1, "sequence": 2, "fix": 2, "probe": 1, "baseline": 1}
 
 
 @dataclass(frozen=True)
@@ -50,6 +52,8 @@ def recommend(item, state, probability, prerequisites_ready):
     if probability > 0.85 and state.mastery >= 4 and prerequisites_ready and item.sequence:
         if state.game != "sequence":
             return "sequence", 4, "Your mastery and prerequisite practice support a procedural challenge."
+    if has_machine(item.id) and state.game != "fix":
+        return "fix", 3, "Debug a working model of this concept to test understanding, not just recall."
     game = "rush" if state.game == "gap" else "gap"
     return game, 3, "Try retrieving the answer independently to strengthen recall."
 
@@ -78,6 +82,8 @@ def schedule(items, states, topics, budget, at, model_version=MODEL_VERSION):
         available_games = ["match", "rush", "gap"]
         if state and state.mastery >= 4 and prediction.p_recall > .85 and ready and item.sequence:
             available_games.append("sequence")
+        if state and has_machine(item.id):
+            available_games.append("fix")
         candidates.append((priority / COST[game], topic.position, item.id, {
             "item_id": item.id, "concept": item.concept, "topic": topic.name, "game": game,
             "available_games": available_games,
