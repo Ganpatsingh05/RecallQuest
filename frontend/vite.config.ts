@@ -5,6 +5,6 @@ import tailwind from '@tailwindcss/vite';
 export default defineConfig({
   plugins: [react(), tailwind()],
   server: {
-    proxy: { '/api': process.env.RECALLQUEST_API || 'http://127.0.0.1:8001' },
+    proxy: { '/api': process.env.RECALLQUEST_API || 'http://127.0.0.1:8000' },
   },
 });

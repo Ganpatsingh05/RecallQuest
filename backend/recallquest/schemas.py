@@ -5,6 +5,8 @@ from uuid import UUID
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
 Answer = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+Subject = Literal["python", "dsa"]
+SUBJECTS: dict[Subject, str] = {"python": "Python fundamentals", "dsa": "Data Structures and Algorithms (DSA)"}
 
 
 class Credentials(BaseModel):
@@ -25,7 +27,7 @@ class Register(Credentials):
 
 
 class Settings(BaseModel):
-    subject: Literal["python"] = "python"
+    subject: Subject = "python"
     goal: Literal["Build a daily habit", "Prepare for an exam", "Strengthen fundamentals"] = "Strengthen fundamentals"
     theme: Literal["", "football", "cricket", "space", "cooking", "music", "gaming"] = ""
     budget: int = Field(default=12, ge=2, le=60)

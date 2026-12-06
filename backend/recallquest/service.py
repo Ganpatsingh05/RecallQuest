@@ -9,28 +9,59 @@ from sqlalchemy import select
 from .content import make_prompt
 from .games import generator, machine
 from .models import Item, Recommendation, Review, Reward, Session, State, Topic
-from .policy import COST, DAY, MODEL_VERSION, POLICY_VERSION, observe, predict, schedule
+from .policy import COST, DAY, MODEL_VERSIONS, POLICY_VERSION, observe, predict, schedule
 
 
 def now():
     return int(time())
 
 
+def active_subject(user):
+    return user.settings.get("subject", "python")
+
+
+def subject_item_ids(subject):
+    return select(Item.id).join(Topic).where(Topic.subject == subject)
+
+
 def catalog(db, user):
-    items = db.scalars(select(Item).order_by(Item.id)).all()
-    topics = {topic.id: topic for topic in db.scalars(select(Topic).order_by(Topic.position))}
-    states = {state.item_id: state for state in db.scalars(select(State).where(State.user_id == user.id))}
+    subject = active_subject(user)
+    topics = {topic.id: topic for topic in db.scalars(
+        select(Topic).where(Topic.subject == subject).order_by(Topic.position)
+    )}
+    items = db.scalars(select(Item).where(Item.topic_id.in_(topics)).order_by(Item.id)).all()
+    states = {state.item_id: state for state in db.scalars(select(State).where(
+        State.user_id == user.id, State.item_id.in_(subject_item_ids(subject))
+    ))}
     return items, topics, states
 
 
-def agenda(db, user, budget, at):
+def used_minutes(db, user, at):
     used_games = db.scalars(select(Review.game).where(
         Review.user_id == user.id, Review.at >= at - at % DAY, Review.stage == "first"
     ))
-    spent = sum(COST[game] for game in used_games)
+    return sum(COST[game] for game in used_games)
+
+
+def agenda(db, user, budget, at):
+    spent = used_minutes(db, user, at)
     items, topics, states = catalog(db, user)
     return {"budget": budget, "spent": spent,
-            "quests": schedule(items, states, topics, max(0, budget - spent), at)}
+            "quests": schedule(items, states, topics, max(0, budget - spent), at,
+                               MODEL_VERSIONS[active_subject(user)])}
+
+
+def active_item(db, user, item_id):
+    item = db.scalar(select(Item).join(Topic).where(Item.id == item_id, Topic.subject == active_subject(user)))
+    if not item:
+        raise HTTPException(404, "Concept unavailable in the selected subject.")
+    return item
+
+
+def completed_baseline(db, user_id, subject):
+    return db.scalar(select(Review.id).where(
+        Review.user_id == user_id, Review.game == "baseline", Review.item_id.in_(subject_item_ids(subject))
+    ).limit(1)) is not None
 
 
 def session_view(session):
@@ -40,23 +71,21 @@ def session_view(session):
 
 def start_session(db, user, item_id, budget, diagnostic=None, selected_game=None):
     at = now()
+    item = active_item(db, user, item_id)
     plan = agenda(db, user, budget, at)
-    active = db.scalar(select(Session).where(
+    expected_game = {"delayed": "probe", "baseline": "baseline"}.get(diagnostic, selected_game)
+    active_sessions = select(Session).where(
         Session.user_id == user.id, Session.item_id == item_id,
         Session.status == "ready", Session.started >= at - 3600,
-    ).order_by(Session.started.desc()))
-    expected_game = {"delayed": "probe", "baseline": "baseline"}.get(diagnostic)
-    if active and (active.game == expected_game or not diagnostic and active.game != "baseline"):
+        Session.game == expected_game if expected_game else Session.game.not_in(("probe", "baseline")),
+    )
+    active = db.scalar(active_sessions.order_by(Session.started.desc(), Session.id).limit(1))
+    if active:
         return session_view(active)
-    item = db.get(Item, item_id)
-    if not item:
-        raise HTTPException(404, "Concept unavailable.")
     state = db.get(State, (user.id, item_id))
     quest = next((entry for entry in plan["quests"] if entry["item_id"] == item_id), None)
     if diagnostic == "baseline":
-        baseline_exists = db.scalar(select(Review.id).where(
-            Review.user_id == user.id, Review.game == "baseline"
-        ).limit(1))
+        baseline_exists = completed_baseline(db, user.id, active_subject(user))
         if not state or state.game != "match" or at - state.last >= DAY or baseline_exists or plan["spent"] >= budget:
             raise HTTPException(409, "The baseline is available once, after an introductory match and within your daily budget.")
         quest = {"game": "baseline", "level": 3, "reason": "Initial unaided recall after instruction", "minutes": 1}
@@ -133,8 +162,7 @@ def submit(db, user, session_id, attempt):
         raise HTTPException(409, "This session expired. Start a new quest.")
     recommendation = db.get(Recommendation, session.recommendation_id)
     if stage == "first":
-        plan = agenda(db, user, recommendation.budget, at)
-        if plan["spent"] + COST[session.game] > recommendation.budget:
+        if used_minutes(db, user, at) + COST[session.game] > recommendation.budget:
             raise HTTPException(409, "Today’s quest budget has been reached.")
     kind = session.prompt["kind"]
     details = graded = None
@@ -161,20 +189,20 @@ def submit(db, user, session_id, attempt):
                       for answer, key in zip(attempt.answer, session.answer_key))
     state = db.get(State, (user.id, session.item_id))
     item = db.get(Item, session.item_id)
+    subject = db.get(Topic, item.topic_id).subject
     independent = stage == "first" and kind in {"text", "sequence", "machine"} and not session.hinted
     gap = max(0, at - state.last) if state else 0
     if stage == "first" and session.game == "probe" and gap < 2 * DAY:
         raise HTTPException(409, "This concept was practiced recently. Refresh your plan.")
-    if stage == "first" and session.game == "baseline" and db.scalar(select(Review.id).where(
-        Review.user_id == user.id, Review.game == "baseline"
-    ).limit(1)):
+    if stage == "first" and session.game == "baseline" and completed_baseline(db, user.id, subject):
         raise HTTPException(409, "You have already completed the baseline.")
     xp = 0
     if stage == "first" and session.game != "baseline":
         recent = db.scalars(select(Review).where(
             Review.user_id == user.id, Review.item_id == item.id, Review.independent.is_(True)
         ).order_by(Review.at.desc(), Review.id.desc()).limit(5)).all()
-        values = observe(state, recent, at=at, correct=correct, independent=independent, game=session.game)
+        values = observe(state, recent, at=at, correct=correct, independent=independent, game=session.game,
+                         model_version=MODEL_VERSIONS[subject])
         if not state:
             state = State(user_id=user.id, item_id=item.id, **values)
             db.add(state)
@@ -248,11 +276,14 @@ def day_label(at):
 
 def analytics(db, user):
     at = now()
+    subject = active_subject(user)
     items, topics, states = catalog(db, user)
     reviews = db.scalars(select(Review).where(
-        Review.user_id == user.id, Review.stage == "first"
+        Review.user_id == user.id, Review.stage == "first", Review.item_id.in_(subject_item_ids(subject))
     ).order_by(Review.at)).all()
-    xp = sum(db.scalars(select(Reward.xp).where(Reward.user_id == user.id)))
+    xp = sum(db.scalars(select(Reward.xp).join(Review).where(
+        Reward.user_id == user.id, Review.item_id.in_(subject_item_ids(subject))
+    )))
     active_days = {day_label(review.at) for review in reviews}
     today = at if day_label(at) in active_days else at - DAY
     streak = 0
@@ -283,5 +314,5 @@ def analytics(db, user):
                   for day, values in sorted(delayed.items())],
         "topics": [{"id": topic.id, "name": topic.name, "summary": topic.summary,
                     "prerequisites": topic.prerequisites, "items": item_rows[topic.id]} for topic in topics.values()],
-        "model_version": MODEL_VERSION,
+        "model_version": MODEL_VERSIONS[subject],
     }

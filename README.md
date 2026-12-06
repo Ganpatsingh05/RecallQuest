@@ -1,15 +1,15 @@
 # RecallQuest
 
-RecallQuest is a Python study platform with adaptive games and a memory-aware daily review plan. It estimates which concepts are at risk, chooses a practice format, and shows how the estimate and earned mastery change over time. Its capstone research compares recall models and scheduling policies under reproducible conditions.
+RecallQuest is a study platform for Python fundamentals and Data Structures and Algorithms (DSA). It uses adaptive games and a daily review plan to estimate which concepts are at risk, choose a practice format, and show how recall and mastery change over time.
 
 ## What it solves
 
 Reviewing every concept at the same interval can waste time on familiar material and miss concepts that are becoming harder to recall. RecallQuest ranks due material against a daily budget and explains why a concept and game were selected.
 
-- Learn from 80 concepts across eight topics. Each concept has an introduction, two prompt variants and server-side answer keys.
+- Choose your subject during onboarding or in Settings. Python has 80 concepts across eight topics, and DSA has 36 concepts across six topics. Recall and mastery are tracked by concept. The daily study budget is shared across subjects.
 - Play Memory Match, Recall Rush, Fill the Gap and eligible Sequence Master challenges. Complete an initial unaided baseline or a standardized delayed check.
 - See estimated recall, next review dates, prerequisite topics, mastery, streaks, XP and delayed recall trends.
-- Compare prediction and simulator results on the Progress screen. The live Python estimator uses a documented heuristic prior. The learned vocabulary model is evaluated separately.
+- Compare prediction and simulator results on the Progress screen. Live Python and DSA quests use the documented recall heuristic.
 
 ## Quick start with Docker
 

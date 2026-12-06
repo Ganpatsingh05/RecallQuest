@@ -7,6 +7,7 @@ from .games.library import has_machine
 DAY = 86400
 TARGET = 0.8
 MODEL_VERSION = "python-prior-1"
+MODEL_VERSIONS = {"python": MODEL_VERSION, "dsa": "dsa-prior-1"}
 POLICY_VERSION = "budget-mastery-2"
 GAMES = {"match": "Memory Match", "rush": "Recall Rush", "gap": "Fill the Gap",
          "sequence": "Sequence Master", "fix": "Fix the Machine", "probe": "Recall Check", "baseline": "Baseline Check"}
@@ -25,9 +26,9 @@ def curve(age_days, half_life):
     return 2 ** (-max(0, age_days) / half_life)
 
 
-def predict(state, at):
+def predict(state, at, model_version=MODEL_VERSION):
     if state is None:
-        return Prediction(0.5, 2, 0.25)
+        return Prediction(0.5, 2, 0.25, model_version)
     age = (at - state.last) / DAY
     probability = curve(age, state.half_life)
     return Prediction(probability, state.half_life, state.uncertainty, state.model_version)
@@ -57,7 +58,7 @@ def recommend(item, state, probability, prerequisites_ready):
     return game, 3, "Try retrieving the answer independently to strengthen recall."
 
 
-def schedule(items, states, topics, budget, at):
+def schedule(items, states, topics, budget, at, model_version=MODEL_VERSION):
     topic_levels = {}
     for item in items:
         state = states.get(item.id)
@@ -70,7 +71,7 @@ def schedule(items, states, topics, budget, at):
         ready = all(topic_levels.get(key, 0) >= 2 for key in topic.prerequisites)
         if state is None and not ready:
             continue
-        prediction = predict(state, at)
+        prediction = predict(state, at, model_version)
         game, level, reason = recommend(item, state, prediction.p_recall, ready)
         if state and state.due > at + 6 * 3600 and not (game == "sequence" and at - state.last >= DAY // 2):
             continue
@@ -101,7 +102,7 @@ def schedule(items, states, topics, budget, at):
     return results
 
 
-def observe(state, recent, *, at, correct, independent, game):
+def observe(state, recent, *, at, correct, independent, game, model_version=MODEL_VERSION):
     seen = (state.seen if state else 0) + int(independent)
     successes = (state.successes if state else 0) + int(independent and correct)
     last = state.last if state else at
@@ -139,5 +140,5 @@ def observe(state, recent, *, at, correct, independent, game):
         "last": at, "due": at + gap, "half_life": half,
         "uncertainty": max(.05, .25 / sqrt(1 + seen / 3)),
         "mastery": mastery, "seen": seen, "successes": successes,
-        "game": game, "model_version": MODEL_VERSION, "recovery": recovery,
+        "game": game, "model_version": model_version, "recovery": recovery,
     }

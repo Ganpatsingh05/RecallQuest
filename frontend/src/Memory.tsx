@@ -36,7 +36,7 @@ export default function Memory({ mode, topics, itemId, selectItem, openLab, diag
       items: topic.items.filter(item => (topic.name + ' ' + item.name).toLowerCase().includes(query)) }))
       .filter(topic => topic.items.length);
     return <>
-      <Heading title="Memory map" description="Explore your Python topics and see current recall alongside earned mastery." />
+      <Heading title="Memory map" description="Explore the topics in your selected subject and see current recall alongside earned mastery." />
       <label className="field filter">Filter topics or concepts<input type="search" value={filter}
         onChange={event => setFilter(event.target.value)} placeholder="Try recursion" /></label>
       <div className="topic-grid">{visible.map(topic => {

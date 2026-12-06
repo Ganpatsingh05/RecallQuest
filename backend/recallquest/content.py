@@ -10,14 +10,15 @@ RANDOM = SystemRandom()
 
 
 def seed_catalog(db):
-    catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-    for position, record in enumerate(catalog):
-        topic = {key: value for key, value in record.items() if key != "items"}
-        db.merge(Topic(**topic, position=position))
-    db.flush()
-    for record in catalog:
-        for item in record["items"]:
-            db.merge(Item(**item, topic_id=record["id"], version=1))
+    for subject, filename in [("python", "catalog.json"), ("dsa", "catalog_dsa.json")]:
+        catalog = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+        for position, record in enumerate(catalog):
+            topic = {key: value for key, value in record.items() if key != "items"}
+            db.merge(Topic(**topic, subject=subject, position=position))
+        db.flush()
+        for record in catalog:
+            for item in record["items"]:
+                db.merge(Item(**item, topic_id=record["id"], version=1))
     db.commit()
 
 

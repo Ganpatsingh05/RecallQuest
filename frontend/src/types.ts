@@ -4,8 +4,11 @@ export const games: Record<Game, string> = {
   sequence: 'Sequence Master', fix: 'Fix the Machine', probe: 'Recall Check', baseline: 'Baseline Check',
 };
 
+export const subjectNames = { python: 'Python fundamentals', dsa: 'Data Structures and Algorithms (DSA)' } as const;
+export type Subject = keyof typeof subjectNames;
+
 export interface Settings {
-  subject: 'python'; goal: string; theme?: string; budget: number; reduced_motion: boolean;
+  subject: Subject; goal: string; theme?: string; budget: number; reduced_motion: boolean;
   show_timer: boolean; contrast: boolean; onboarded: boolean;
 }
 export interface User { id: string; name: string; email: string; synthetic: boolean; settings: Settings }
@@ -45,7 +48,13 @@ export interface Curve {
 export interface Research {
   benchmark: {
     source: string; split: { test: number }; personalized_gain_nll_ci95: number[];
-    models: Record<string, { nll: number; mae: number; calibration: { predicted: number; observed: number }[] }>;
+    classification_threshold?: number;
+    always_recall_accuracy?: number;
+    models: Record<string, {
+      nll: number; mae: number; accuracy?: number;
+      confusion_matrix?: { true_positive: number; false_positive: number; false_negative: number; true_negative: number };
+      calibration: { predicted: number; observed: number }[];
+    }>;
   } | null;
   simulation: { source: string; rows: { policy: string; budget: number; forgetting_scale: number; retained: number; ci95: number[]; minutes: number }[] } | null;
 }

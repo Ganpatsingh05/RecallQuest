@@ -4,7 +4,8 @@ import { ArrowRight, BarChart3, Brain, FlaskConical, LayoutDashboard, LogOut, Ma
 import { api, ApiError, errorMessage } from './api';
 import Arena from './Arena';
 import Dashboard from './Dashboard';
-import type { Analytics, Plan, Session, Settings, User, View } from './types';
+import type { Analytics, Plan, Session, Settings, Subject, User, View } from './types';
+import { subjectNames } from './types';
 
 const Memory = lazy(() => import('./Memory'));
 const Progress = lazy(() => import('./Progress'));
@@ -98,7 +99,15 @@ export default function App() {
   }
 
   function save(settings: Settings) {
-    void handle(async () => setUser(await api<User>('/me', 'PATCH', settings)));
+    void handle(async () => {
+      const updated = await api<User>('/me', 'PATCH', settings);
+      if (updated.settings.subject !== user?.settings.subject) {
+        setSelected('');
+        setPlan(undefined);
+        setAnalytics(undefined);
+      }
+      setUser(updated);
+    });
   }
 
   function navigate(next: View) {
@@ -127,13 +136,13 @@ export default function App() {
         <a key={id} href={`#${id}`} aria-current={view === id ? 'page' : undefined}
           onClick={event => { event.preventDefault(); navigate(id); }}><Icon size={19} /><span>{label}</span></a>)}</nav>
       <div className="sidebar-footer"><span className="avatar">{user.name[0].toUpperCase()}</span><div><strong>{user.name}</strong>
-        <span>{user.synthetic ? 'Synthetic demo' : 'Python learner'}</span></div>
+        <span>{user.synthetic ? 'Synthetic demo' : 'Learner'}</span></div>
         <button className="icon-button logout" aria-label="Sign out" onClick={() => void handle(async () => {
           await api('/auth/logout', 'POST'); acceptUser(null);
         })}><LogOut size={17} /></button></div>
     </aside>
     <div className="workspace">
-      <div className="topbar"><span><span className="status-dot" /> Python fundamentals</span>
+      <div className="topbar"><span><span className="status-dot" /> {subjectNames[user.settings.subject]}</span>
         <span className="top-tag"><Sparkles size={15} /> {user.synthetic ? 'Demo profile' : 'Adaptive study'}</span></div>
       <main id="main-content" tabIndex={-1} className="main">
         {fault && <div className="error" role="alert">{fault} <button className="quiet" onClick={() => {
@@ -177,7 +186,12 @@ function SettingsForm({ settings, pending, save, onboarding }: {
     event.preventDefault(); setSaved(true); save({ ...draft, onboarded: true });
   }}>
     <div className="settings-grid">
-      <label className="field">Subject<select value={draft.subject} onChange={() => {}}><option value="python">Python fundamentals</option></select></label>
+      <label className="field">Subject
+        <select aria-label="Subject" value={draft.subject}
+          onChange={event => setDraft({ ...draft, subject: event.target.value as Subject })}>
+          {Object.entries(subjectNames).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </label>
       <label className="field">Learning goal<select value={draft.goal} onChange={event => setDraft({ ...draft, goal: event.target.value })}>
         <option>Strengthen fundamentals</option><option>Build a daily habit</option><option>Prepare for an exam</option></select></label>
       <label className="field">Game theme<select value={draft.theme ?? ''} onChange={event => setDraft({ ...draft, theme: event.target.value })}>
@@ -214,7 +228,7 @@ function Auth({ demo, onLogin }: { demo: boolean; onLogin: (user: User) => void 
   return <div className="auth-page">
     <div className="card auth-card"><Brand />
       <h1>{register ? 'Create an account' : 'Welcome to RecallQuest'}</h1>
-      <p>Build lasting recall with short, adaptive Python study quests.</p>
+      <p>Practice Python fundamentals and data structures and algorithms with short, adaptive quests.</p>
       {error && <p className="error" role="alert">{error}</p>}
       <form onSubmit={submit} className="auth-form">
         {register && <label className="field">Name<input name="name" required maxLength={60} autoComplete="name" /></label>}
